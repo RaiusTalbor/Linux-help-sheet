@@ -38,7 +38,7 @@ Synchronize Directories
 Compressing (gzip, bzip2, xz, zip, tar)
 Users (Managing Users, group users)
 Permissions
-Network settings (Iptables, Nftables, Interfaces, NetworkManager - nmcli, Network Name Spaces, Ports, LLDP)
+Network settings (Iptables, Nftables, Interfaces, NetworkManager - nmcli, Network Name Spaces, Ports, DNS, Ping, LLDP,)
 Firewall (firewalld)
 Administration settings
 Managing Storage (Basics, Mounting, file systems, Creating partitions)
@@ -1538,8 +1538,6 @@ nmcli device ... show hardware
 
 nmstatectl show <interface> ... show configuration of interface
 
-/etc/resolv.conf --> show dns servers
-
 nmcli connection show <profile name> ... profile name optional
 nmcli c s <profile name> ... profile name optional
 
@@ -1549,6 +1547,8 @@ e.g. nmcli connection add con-name datacenter type ethernet ifname enp7s0 ipv4.m
 
 nmcli con modify <...>
 e.g. nmcli con modify ethernet1 ipv4.addresses <IP>
+e.g. nmcli c modify ethernet1 +ipv6.addresses <IP>
+e.g. nmcli c modify ethernet1 -ipv6.addresses <IP>
 --> same way like above
 
 nmcli c up <profile name> ... bring up connection, can also be interface; don't forget when modified!
@@ -1556,6 +1556,21 @@ nmcli c up <profile name> ... bring up connection, can also be interface; don't 
 nmcli con del <profile> ... delete profile
 
 --> nmtui ... network manager more intuitive
+--> man nmcli-examples
+
+DNS
+----------------------
+
+define Hostnames under /etc/hosts 
+--> pay attention to the comments #
+
+/etc/nsswitch.conf ... order of resolving names
+
+getent hosts <hostname> ... show the IP-Address of hostname
+
+/etc/resolv.conf ... nameserver
+
+nmcli con modify <interface> +ipv4.dns <IP> ... add DNS-Server
 
 Network Name Spaces
 ----------------------
@@ -1587,6 +1602,18 @@ ss ... a list of open non-listening sockets (e.g. TCP/UNIX/UDP) that have establ
 --> sudo shows process names
 
 --> port-forwarding --> Firewall
+
+Ping
+----------------------
+
+for debugging
+
+ping <IP>
+-4 ... ipv4 only
+-6 ... ipv6 only
+-c <number> ... send <number> ping packages
+-i <seconds> ... wait <seconds> between sending next package
+
 
 LLDP (lldpd)
 ----------------------
@@ -1723,20 +1750,30 @@ Administration settings
 
 Change Hostname
 ----------------------
+
 hostnamectl ... show status (also: hostnamectl status)
 hostnamectl hostname <new hostname> ... new hostname (also with "")
 
 Change time
 ----------------------
+
+Chrony ... time service
+
+chronyc tracking ... show general information
+chronyc sources -v ... show sources where time sync came from
+--> /etc/chrony.conf (pool-server)
+
 date ... show actual date and time
 timedatectl ... show status (also: timedatectl status)
 timedatectl set-time YYYY-MM-DD HH:MM:SS ... set time
+
 list-timezones ... list timezones
 set-timezone <timezone> ... set timezone
 --> more in man timedatectl
 
 Time Convertion
 ----------------------
+
 date -d "Dec 12 2014 15:00:00" +%s ... to epoch time
 date --date @1418414400 ... from epoch time
 
