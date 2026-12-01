@@ -38,10 +38,10 @@ Synchronize Directories
 Compressing (gzip, bzip2, xz, zip, tar)
 Users (Managing Users, group users)
 Permissions
-Network settings (Iptables, Nftables, Interfaces, NetworkManager - nmcli, Network Name Spaces, Ports, DNS, Ping, LLDP,)
+Network settings (Iptables, Nftables, Interfaces, NetworkManager - nmcli, Network Name Spaces, Ports, DNS, Ping, LLDP)
 Firewall (firewalld)
 Administration settings
-Managing Storage (Basics, Mounting, file systems, Creating partitions)
+Managing Storage (Basics, Mounting, file systems, Creating partitions, NFS)
 Logical Volume Manager (LVM)
 SELinux
 Containerisation (Podman / Docker)
@@ -329,7 +329,7 @@ ls ... shows directory below current dir, can filter e.g. ls *file*
 tree ... shows directory-tree
 -d ... only directories
 
-df -h ... filesystems (in Human readable)
+df -h ... filesystems (in human readable)
 
 lsblk ... show partitioning and drives
 
@@ -1795,10 +1795,11 @@ df <mountpoint> ... shows only mountpoint
 Mounting
 ----------------------
 
-mount <device> <mountpoint> ... will attach the filesystem contained in the disk partition associated with the <device>, e.g. /dev/sda5, device node into the filesystem tree at the mount point (makes a file system in this directory)
+mount <device, remote> <mountpoint> ... will attach the filesystem contained in the disk partition associated with the <device>, e.g. /dev/sda5, device node into the filesystem tree at the mount point (makes a file system in this directory)
 Information: Mountpoints typically under /mnt --> create a dir, e.g. /mnt/ssd_backup !
 Information: mounted device have to have file system
 -a ... mount all --> /etc/fstab
+-t <type> ... define filesystem type, e.g. for nfs
 
 umount <mountpoint> ... NOT uNmount
 
@@ -1820,7 +1821,7 @@ Information: for LV path is stable because of mapper (--> LVM)
 
 options:
 often "defaults"
-sometimes ro (read.only), noexec (no execute), _detdev (network device), nofail (when disappeared, no error; only recommended for DVD, USB, ...)
+sometimes ro (read.only), noexec (no execute), _netdev (network device, e.g. nfs), nofail (when disappeared, no error; only recommended for DVD, USB, ...)
 
 fsck: check fs if there are any errors (in this order)
 for xfs / often default: 0
@@ -1843,13 +1844,33 @@ partition sda is very often your root-sys!
 other devices often sdb, sdc, ... ; sda2, sda3, ... numbers other partitions on device
 not stable, after reboot new mapping possible!
 
---> 
-
 most devices under /dev --> Hardware is always there!
 Troubleshooting, when device is not under /dev:
 - lsblk --> device listed?
 - Hardware issue?
 - journalctl -k for kernel errors
+
+autofs
+----------------------
+
+Mounting on demand - mounted, when user want to access, then umount
+--> good for many mounts, mountmanaging, when many servers, but not every server is permanent reachable --> more performance while booting
+
+Information: directories will be created by autofs
+
+/etc/auto.master.d/<name>.autofs ... Master-Map, managing dirs, set the rules for the mounts, <name> --> whatever you want
+<mountpoint>  <Map File>  --timeout=<seconds>
+--> e.g. /mnt/auto  /etc/auto.daten --timeout=30
+
+/etc/auto.<mountpoint name> ... Map File, which dirs should appear under this mountpoint; mountpoint name --> don't have to, can choose whatever you want; Mountpoint is defined in Master-Map
+<subdir> <options> <mount device, remote>
+--> e.g. daten   -rw,sync        172.17.37.27:/srv/nfs/share
+--> options: optional, don't forget "-" befor options
+--> rw, ro, sync, soft (after a while error), hard (waiting till response)
+
+systemctl reload autofs ... restart service, so changes can take effect
+
+Information: owner of files in share are "nfs"
 
 File Systems
 ----------------------
@@ -1893,6 +1914,45 @@ parted <device> mkpart <name> <start> <end> ... name or type (for GPT name, for 
 --> end, e.g. 1GiB (not the size!), 66% --> till 66% of disk
 
 parted rm <device> <partition number> ... remove Partition >partition number>
+
+Network File Share (NFS)
+----------------------
+
+Create NFS-Share:
+
+1. Create a dir (usually /srv/nfs/share)
+
+2. Edit permissions for a normal user (otherwise, read and write will not work later)
+
+3. Edit /etc/exports (man exports)
+<dir> <client>(<options>) ... no space between client and brackets!
+
+client ... IP, hostname, network (10.0.5.0/24), Regular Expressions, ...
+options: Comma separated
+rw, ro ... read/write, read only
+sync ... default, first, changes have been written on disk before changes are committet
+async ... changes don't have been written on disk before answer request
+root_squash ... default, maps root user of client to anonymous uid/gid
+no_root_squash ... root = root
+all_squash ... all user will be maped to anonymous uid/gid
+
+4. systemctl enable --now nfs-server ... activate nfs
+
+5. exportfs
+-r ... reexport all dirs, "resync" from /etc/exports
+-a ... all dirs
+-v ... verbose
+-s ... show current export list from /etc/exports
+
+6. firewall-cmd --add-service nfs ... add nfs to allowed service in firewall
+
+7. firewall-cmd --reload ... reload firewall settings
+
+8. mount NFS-Share to Client
+
+showmount <NFS-Server> ... show mounts of NFS-Server
+-e ... show export list
+-d ... list mounted dirs of client
 
 ------------------------------------------------------------------------------------------------------------------------------
 Logical Volume Group (LVM)
