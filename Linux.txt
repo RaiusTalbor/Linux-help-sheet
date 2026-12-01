@@ -47,7 +47,7 @@ SELinux
 Containerisation (Podman / Docker)
 Curl
 Git
-Red specific (Registration, Command Line Assistant) 
+Red Hat specific (Registration, Command Line Assistant) 
 
 ------------------------------------------------------------------------------------------------------------------------------
 Installation
@@ -95,8 +95,8 @@ Good to know
 dmesg --> show kernel messages
 
 echo $? ... prints out exit code from previous executation
---> "0" => correct
---> "127" => error code
+--> "0" --> correct
+--> "127" --> error code
 
 Tabcompletion, when next word is unique
 Double Tab to see all possible options
@@ -297,9 +297,9 @@ do_something < input-file > output-file
 
 A special shorthand notation can send anything written to file descriptor 2 (stderr) to the same place as file descriptor 1 (stdout): 2>&1.
 
-$ do_something > all-output-file 2>&1
+do_something > all-output-file 2>&1
 
-$ do_something >& all-output-file ... easier syntax for the above
+do_something >& all-output-file ... easier syntax for the above
 
 do_something 2> error-file ... 2 because of error-code layers
 
@@ -375,7 +375,7 @@ find ... recursive search
 
 find -name "*.swp" -exec rm {} ';' ... To find and remove all files that end with .swp
 
-The {} (squiggly brackets) is a placeholder that will be filled with all the file names that result from the find expression, and the preceding command will be run on each one individually.
+{} ... placeholder that will be filled with all the file names that result from the find expression, and the preceding command will be run on each one individually
 
 to end the command with either ';' (including the single-quotes) or \;
 
@@ -1063,7 +1063,7 @@ sudo systemctl set-default <target> ... set target to default (permanently)
 to start in a target while booting: 
 1. when GRUB2 show menu --> 'e' at first entry
 2. line with "linux" --> append "systemd=<target>"
-3. Strg+x; system is booting
+3. Ctl+x; system is booting
 
 Reset Root-Password without permissions
 ----------------------
@@ -1076,7 +1076,7 @@ works for Red Hat Enterprise Linux (tested)/Fedora/Rocky/Alma
 
 1. when GRUB2 show menu --> 'e' at first entry
 2. line with "linux" --> "ro" to "rw"; remove "rhgb quit"; append "init=/bin/bash"
-3. Strg+x; shell is starting
+3. Ctl+x; shell is starting
 4. passwd ... change password
 5. touch /.autorelabel ... initializes relabling from SELinux for new passwd-file
 6. sync ... synchronizes changes, otherwise, the new password won't be set
@@ -1087,7 +1087,7 @@ for Debian/Ubuntu/Mint (not tested!)
 
 1. when GRUB2 show menu --> 'e' at first entry
 2. line with "linux" --> "ro" to "rw"; remove "rhgb quit"; append "init=/bin/bash"
-3. Strg+x; shell is starting
+3. Ctl+x; shell is starting
 4. passwd ... change password
 5. sync ... synchronizes changes, otherwise, the new password won't be set
 6. exec /sbin/init ... starts the OS
@@ -1204,7 +1204,7 @@ at starts execution at a specific designated later time
 at now + 2 days ... now in 2 days command will be executed
 #type in task
 
-Strg+D ... to quit
+Ctl+D ... to quit
 
 atq ... check on scheduled job
 atrm <id> ... remove
