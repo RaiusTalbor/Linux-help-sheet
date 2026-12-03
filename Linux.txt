@@ -54,7 +54,7 @@ Administration
 ---------------------
 
 Users (Managing Users, group users)
-Permissions
+Permissions (permissions, ACL, sudoers)
 Network settings (Iptables, Nftables, Interfaces, NetworkManager - nmcli, Network Name Spaces, Ports, DNS, Ping, LLDP)
 Firewall (firewalld)
 Remote Control (SSH, transfering files)
@@ -1462,7 +1462,36 @@ find -perm -755 ... this or more permissions
 
 find -perm -755 -type f -exec chmod 600 {} \; ... every founded file --> change permission to 600
 
-Alternative: ACL for permission-administration
+Access Control Lists (ACL)
+----------------------
+
+for granular permission-administration
+
+getfacl <file> ... get acl entries of file
+-a ... access, diesplay acl entries
+-R ... recusiv, show all acl entries
+
+setfacl <options> <file> ... set acl entries
+-m / -M ... modify acl entry of file (M) / dir (m)
+-x / -X ... remove acl entry of file (X) / dir (x)
+-d ... set default (for all files in subdirs and files created in future)
+-k ... remove default
+-b ... remove all entries
+--test ... show options that should be applied
+-R ... recursive, to all files and subdirs
+
+user:<user/uid>:<permission> ... ACL entry; set permissions
+u:<user/uid>:<permission> ... same
+--> permissions: numeric or r,w,x, X ... has already execution rights or is dir
+--> Whitespace between : ... no one
+--> instead of u/users: g/group or o/other
+
+default: / d: ... before normal expression of ACL entry to set default
+
+examples:
+setfacl -m u:tom:r file ... tom can read file additionally
+setfacl -d -m u:tom:rX dir ... tom can access dir and all subdirs and subfiles in future generated
+setfacl -x g:staff file ... removing acl entry from group staff
 
 sudo
 ----------------------
