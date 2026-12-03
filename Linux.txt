@@ -6,6 +6,10 @@ LINUX
 
 Table of content:
 ----------------------
+
+Work with bash
+---------------------
+
 Installation
 Basics (What to do with commands, good to know)
 More Rights
@@ -24,6 +28,10 @@ Patching files
 Links to files
 Editors (Nano, VIM, Emacs)
 Creating executable files (variables, functions, parameters, if, case, loops, interaction)
+
+Configure the system
+---------------------
+
 Package Manager APT / DPKG
 Package Manager RPM / DNF
 Package Manager Flatpak
@@ -32,22 +40,44 @@ Managing Processes
 TuneD
 Booting the system and GRUB
 Templating Images (bootc)
-Logging (Journalctl, ausearch)
+Swap
+Logging (Journalctl, ausearch, logger)
+
+Automation and more advanced stuff
+---------------------
+
 Automated Jobs (cron, At, sleep, Systemd-Units)
 Synchronize Directories
 Compressing (gzip, bzip2, xz, zip, tar)
+
+Administration
+---------------------
+
 Users (Managing Users, group users)
 Permissions
 Network settings (Iptables, Nftables, Interfaces, NetworkManager - nmcli, Network Name Spaces, Ports, DNS, Ping, LLDP)
 Firewall (firewalld)
-Administration settings
+Remote Control (SSH, transfering files)
+Administration settings (Hostname, Change time, Time convertion, NTP server)
 Managing Storage (Basics, Mounting, file systems, Creating partitions, NFS)
+
+Advanced Section
+---------------------
+
 Logical Volume Manager (LVM)
 SELinux
 Containerisation (Podman / Docker)
+
+Additional Topics
+---------------------
+
 Curl
 Git
 Red Hat specific (Registration, Command Line Assistant) 
+
+------------------------------------------------------------------------------------------------------------------------------
+------------------------------------------------------------------------------------------------------------------------------
+------------------------------------------------------------------------------------------------------------------------------
 
 ------------------------------------------------------------------------------------------------------------------------------
 Installation
@@ -61,6 +91,10 @@ https://documentation.ubuntu.com/desktop/en/latest/tutorial/try-ubuntu-desktop/
 
 --> flash USB with ISO --> Boot from USB --> Test Distro --> Remove or Installing from Live Version
 (Dual Boot with Windows possible)
+
+Information: If you have VM, Raspberry, ... and you want to get access from remote --> use SSH
+--> ssh <username>@<ip>
+--> for more information: Section Remote Control
 
 ------------------------------------------------------------------------------------------------------------------------------
 Basics
@@ -198,90 +232,6 @@ shutdown <time> <message> ... time and printed warning optional
 shutdown <hh>:<mm> ... shutdown in hh hours and mm minutes
 shutdown +<minutes> ... shutdown in <minutes>
 shutdown now
-
-------------------------------------------------------------------------------------------------------------------------------
-Remote Control (SSH, transfering files)
-------------------------------------------------------------------------------------------------------------------------------
-
-Connection - The Basics
--------------------
-
-ssh <user>@<connection> ... IP or dns-name; ssh <ip> possible too
-exit ... ending a session
-
-ssh -i <pub-key of user/ansible/...> <target ip> ... connection to remote with keys (next subsection)
-
-The Advanced Section
--------------------
-
-sshd -t ... test mode
-
-/etc/ssh/ssh_config ... configuration path --> e.g. deactivate password authentificatio
-
-Configure SSH-keys
--------------------
-
-Client / local site:
-ssh-keygen -t ed25519 -C <comment> ... generate keys
---> type ed25519 (more secure)
---> Press enter if it ask you where to save - if you have more, other as .ssh/<name of key> (dir ~/.ssh have to exist); for Windows: same xD
---> Passphrase: type whatever I want (Ansible: no passphrase)
-
---> Keys now stored under .ssh: .pub --> public key (Comment behind, type in the beginning)
-
-ssh-copy-id -i <.pub file> <target-ip> ... Copy public key to remote site (and target user); for Windows: use scp or sftp (next subsection) instead of ssh-copy-id; but it can be more complicated (typical Windows...)
---> i ... inputfile
-
-now on remote site: --> ssh <IP> --> Asking for passphrase now :D
-ls -la .ssh/<...>authorized_keys ... keys stored here (for Linux)
-
-Tips
--------------------
-
-Information: for <e.g. ansible>: add a new key (not the key from user)
---> Watch out, what's prompted: sometimes original and not <e.g. ansible>-passphrase
---> for <e.g. ansible> direct connection
-
-eval $(ssh-agent) && ssh-add ... ask for passphrase and save it in ssh-agent
---> if you don't want to type in the passphrase every time: ssh-agent is running in the background
---> no more typing the passphrase ... but not really permanent
-
-SCP
--------------------
-
-transfering files via ssh
-
-scp <source file> <destination file> ... ssh copy
---> for remote sites: <user>@<IP/DNS-Name>:<path> e.g. ben@172.18.211.140:/home/ben/.ssh
---> source or destination can be remote
-
-SFTP
--------------------
-
-transfering files via ssh
-
-sftp <user>@<connection> ... establish SSH-connection; IP or dns-name; sftp <ip> possible too
--i ... identity file (like ssh)
--P ... specific port
---> now Interactiv commands
-
-exit ... ending a session
-
-cd, chmod, chgrp, chown, cp, df, ls, mkdir, rm, pwd ... like normal Linux (see further sections), but for remote site
-
-get <remote path> <local path> ... Download, take remote path and copy to local path; when local not specified, same like remote
--p ... copy permissions and access times too
--R ... copy recursivly
-
-put <local path> <remote path> ... Upload, same like get, but other direction: from local to remote
--p ... copy permissions and access times too
--R ... copy recursivly
-
-lmdir <path> ... like mkdir; for local site (see further sections)
-
-lcd ... like cd; for local site (see further sections)
-
-lpwd ... like pwd; for local site (see further sections)
 
 ------------------------------------------------------------------------------------------------------------------------------
 Directory of Output or Input
@@ -1110,6 +1060,21 @@ Bootc switch <dir> ... use this new version of container/OS/sys after reboot
 --> used quay.io in video for dir
 
 ------------------------------------------------------------------------------------------------------------------------------
+Swap
+------------------------------------------------------------------------------------------------------------------------------
+
+extending RAM on normal storage devices
+
+swapon --show ... show swap partitions
+df -h ... show available memory, swap too
+
+1. Create Partition for swap
+2. mkswap <device> ... create swap
+3. swapon <device> ... activate swap
+4. write in fstab
+UUID=<uid> none  swap  defaults  0 0
+
+------------------------------------------------------------------------------------------------------------------------------
 Logging (Journalctl, ausearch)
 ------------------------------------------------------------------------------------------------------------------------------
 
@@ -1139,6 +1104,15 @@ ausearch ... show logs, raw file, more detailed
 -te <time> ... same like ts, but with end time
 -m <message-type> ... search for specific message types (also comma separated list possible); many types, shown when left empty, avc for selinux denials, selinux_err, user_selinux_err
 -i ... interpret numeric values to text, e.g. UID to Name
+
+logger
+--------------------
+
+logger <message> ... write <message> in log
+-i ... log PID with each line
+-n <remote site> ... write to remote site and not local
+-p <priority> ... specify priority as number or as facility.level (man logger)
+-t <tag> ... mark every line with specified tag
 
 ------------------------------------------------------------------------------------------------------------------------------
 Automated Jobs
@@ -1385,6 +1359,8 @@ Managing Users
 useradd bjmoose ... add user
 -m ... create homedir
 -c ... comment/fullname
+-e ... date, on which user will be disabled
+-u ... set uid
 
 userdel bjmoose
 -r ... to delete home directory
@@ -1404,6 +1380,8 @@ usermod ... modify users
 usermod -s <Shell-Dir> <User> ... changes the shell of a user
 
 loginctl show-user <user> ... show some login information
+
+/etc/login.defs ... configuration file, e.g. password expiry date (PASS_MAX_DAYS)
 
 Group Users
 ----------------------
@@ -1745,6 +1723,87 @@ firewall-cmd --add-forward-port port=<port>:proto=<protocol>:toport=<port>:toadd
 firewall-cmd --remove-forward-port port=<port>:proto=<protocol>:toport=<port>:toaddr=<IP> ... toport and toaddr optional
 
 ------------------------------------------------------------------------------------------------------------------------------
+Remote Control (SSH, transfering files)
+------------------------------------------------------------------------------------------------------------------------------
+
+Connection - The Basics
+-------------------
+
+ssh <user>@<connection> ... IP or dns-name; ssh <ip> possible too
+exit ... ending a session
+
+ssh -i <pub-key of user/ansible/...> <target ip> ... connection to remote with keys (next subsection)
+
+sshd -t ... test mode
+
+/etc/ssh/ssh_config ... configuration path --> e.g. deactivate password authentification
+
+Configure SSH-keys
+-------------------
+
+Client / local site:
+ssh-keygen -t ed25519 -C <comment> ... generate keys
+--> type ed25519 (more secure)
+--> Press enter if it ask you where to save - if you have more, other as .ssh/<name of key> (dir ~/.ssh have to exist); for Windows: same xD
+--> Passphrase: type whatever I want (Ansible: no passphrase)
+
+--> Keys now stored under .ssh: .pub --> public key (Comment behind, type in the beginning)
+
+ssh-copy-id -i <.pub file> <target-ip> ... Copy public key to remote site (and target user); for Windows: use scp or sftp (next subsection) instead of ssh-copy-id; but it can be more complicated (typical Windows...)
+--> i ... inputfile
+
+now on remote site: --> ssh <IP> --> Asking for passphrase now :D
+ls -la .ssh/<...>authorized_keys ... keys stored here (for Linux)
+
+Tips
+-------------------
+
+Information: for <e.g. ansible>: add a new key (not the key from user)
+--> Watch out, what's prompted: sometimes original and not <e.g. ansible>-passphrase
+--> for <e.g. ansible> direct connection
+
+eval $(ssh-agent) && ssh-add ... ask for passphrase and save it in ssh-agent
+--> if you don't want to type in the passphrase every time: ssh-agent is running in the background
+--> no more typing the passphrase ... but not really permanent
+
+SCP
+-------------------
+
+transfering files via ssh
+
+scp <source file> <destination file> ... ssh copy
+--> for remote sites: <user>@<IP/DNS-Name>:<path> e.g. ben@172.18.211.140:/home/ben/.ssh
+--> source or destination can be remote
+
+SFTP
+-------------------
+
+transfering files via ssh
+
+sftp <user>@<connection> ... establish SSH-connection; IP or dns-name; sftp <ip> possible too
+-i ... identity file (like ssh)
+-P ... specific port
+--> now Interactiv commands
+
+exit ... ending a session
+
+cd, chmod, chgrp, chown, cp, df, ls, mkdir, rm, pwd ... like normal Linux (see further sections), but for remote site
+
+get <remote path> <local path> ... Download, take remote path and copy to local path; when local not specified, same like remote
+-p ... copy permissions and access times too
+-R ... copy recursivly
+
+put <local path> <remote path> ... Upload, same like get, but other direction: from local to remote
+-p ... copy permissions and access times too
+-R ... copy recursivly
+
+lmdir <path> ... like mkdir; for local site (see further sections)
+
+lcd ... like cd; for local site (see further sections)
+
+lpwd ... like pwd; for local site (see further sections)
+
+------------------------------------------------------------------------------------------------------------------------------
 Administration settings
 ------------------------------------------------------------------------------------------------------------------------------
 
@@ -1776,6 +1835,14 @@ Time Convertion
 
 date -d "Dec 12 2014 15:00:00" +%s ... to epoch time
 date --date @1418414400 ... from epoch time
+
+NTP server
+----------------------
+
+add server <name> ... add new ntp server
+--> e.g. add server ntp1.example.net minpoll 6 maxpoll 10 key 25
+
+delete <address> ... remove NTP server from list
 
 ------------------------------------------------------------------------------------------------------------------------------
 Managing Storage
@@ -1828,8 +1895,6 @@ for xfs / often default: 0
 when root and ext4: 1
 for any other file system (often ext4): 2
 
-swap: type=swap, defaults 0 0
-
 systemctl daemon-reload ... when failure, systemd don't know the mountpoint
 
 Attention: Don't test it with a reboot (could go into safety mode)!
@@ -1860,7 +1925,7 @@ Information: directories will be created by autofs
 
 /etc/auto.master.d/<name>.autofs ... Master-Map, managing dirs, set the rules for the mounts, <name> --> whatever you want
 <mountpoint>  <Map File>  --timeout=<seconds>
---> e.g. /mnt/auto  /etc/auto.daten --timeout=30
+--> e.g. /mnt/auto  /etc/auto.<name> --timeout=30
 
 /etc/auto.<mountpoint name> ... Map File, which dirs should appear under this mountpoint; mountpoint name --> don't have to, can choose whatever you want; Mountpoint is defined in Master-Map
 <subdir> <options> <mount device, remote>
@@ -1878,7 +1943,11 @@ File Systems
 mkfs <device> ... create a file system on device (mountpoint), usually for hard disks; default filesystem ext2
 -t ... specifies filesystem; e.g. ext2, ext4, xfs
 
+mkfs.ext4 <device> ... short version of mkfs -t ext4 <device>
+-L <name> ... set label
+
 mkfs.xfs <device> ... short version of mkfs -t xfs <device>
+-L <name> ... set label
 
 ext4 ... default in Debian, Ubuntu, Mint; default developed with Linux-Kernel
 xfs ... default in Red Hat, Fedora, NAS-Devices ; higher performance, cannot made smaller, no recover for removed files
@@ -1989,7 +2058,7 @@ Technical: writes meta data on device, so device know to which VG
 
 lvcreate -n <name> -L <size> <VG> ... creates logical volume; minimum
 -L <size> ... defines size, e.g. 500M
---> man-Page really good, raid and thin provisioning possible
+--> man-page really good, raid and thin provisioning possible
 --> create file system and mount it!
 --> accessible under /<mnt dir>/<VG>/<LV> --> link made by mapper
 
