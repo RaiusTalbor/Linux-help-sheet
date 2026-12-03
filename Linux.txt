@@ -149,6 +149,8 @@ su ... same
 sudo <command> ... superuser do, execute as root, but its audited (best practise)
 sudo -i ... creats subshell, every following command is executed as root
 
+--> more information: section Permissions
+
 ------------------------------------------------------------------------------------------------------------------------------
 Find help - Manual Pages
 ------------------------------------------------------------------------------------------------------------------------------
@@ -1462,6 +1464,46 @@ find -perm -755 -type f -exec chmod 600 {} \; ... every founded file --> change 
 
 Alternative: ACL for permission-administration
 
+sudo
+----------------------
+
+--> general information: section "More rights"
+
+usermod -a -G <group> <usr> ... adding to new group; to priviledge a user to use sudo, add to group sudo (RHEL, Fedora, SUSE: wheel)
+
+!!!
+ATTENTION: before editing sudoers-file, 'sudo -i' --> subshell, when locked out, then there is a way to take back the changes
+NEVER CHANGE SUDOERS WITHOUT VISUDO!
+!!!
+
+/etc/sudoers ... configuration file
+
+visudo -f /etc/sudoers.d/<file> ... drop in file as extension of normal configuration file --> <file> ... whatever you want
+--> better for configuration and managing
+
+--> priority of rules ... order of entries
+
+in file:
+<usr>    <host>=(<as which user>:<as which group>)    <cmd>
+--> instead of users: %<group> possible
+--> <host> ... in general "ALL"
+--> e.g. root    ALL = (ALL:ALL)    ALL ... user root can do anything as everyone
+
+NOPASSWD: ... in front of <cmd>; no sudo-password requiered
+--> no scripts from users --> can be easily changed and executed as root; only scripts from root and only when nescessary
+--> e.g. %developer ALL=(root) NOPASSWD: /usr/bin/systemctl restart httpd
+
+<aliastype>     <NAME> = <list> ... like variables
+--> aliastypes: User_Alias ; Runas_Alias ; Host_Alias ; Cmnd_Alias
+--> NAME always capital letters
+--> e.g. User_Alias     FULLTIMERS = millert, mikef, dowdy
+--> e.g. Cmnd_Alias    DOWN = /sbin/shutdown, /sbin/reboot, /usr/sbin/pm-suspend, /usr/sbin/pm-hibernate
+Information: ",", "\", ":", "=" ... escaped with \
+
+Defaults timestamp_timeout = <minutes> ... asks between every <minute> for sudo-password (Default 15)
+--> 0 for immediately; -1 for never again
+--> Defaults:<user>    !authticate ... never ask this user
+
 ------------------------------------------------------------------------------------------------------------------------------
 Network settings
 ------------------------------------------------------------------------------------------------------------------------------
@@ -1839,10 +1881,24 @@ date --date @1418414400 ... from epoch time
 NTP server
 ----------------------
 
-add server <name> ... add new ntp server
---> e.g. add server ntp1.example.net minpoll 6 maxpoll 10 key 25
+--> useful for enterprise users
 
-delete <address> ... remove NTP server from list
+--> as client to get exact time and date from NTP-server
+
+/etc/chrony.conf ... configuration file for adding or deleting new NTP servers
+<server/pool> <IP/DNS> iburst
+--> server: specific server; pool: set of servers
+--> iburst: make changes effect
+
+systemctl restart chronyd.service ... restart service to reload changes
+
+--> as server
+
+1. set time source (like NTP client)
+2. configure file /etc/chrony.conf
+allow <network> ... allow <network> to get time from this NTP server
+3. firewall-cmd --add-service ntp --permanent ... NTP is allowed to be accessed in network
+4. firewall-cmd --reload ... change take effect
 
 ------------------------------------------------------------------------------------------------------------------------------
 Managing Storage
