@@ -2607,6 +2607,27 @@ subscription-manager register ... register for Red Hat-Subscription
 subscription-manager repos --list-enabled ... show Red Hat repos, which are enabled
 --> also known as Content Delivery Manager (CDN)
 
+Vulnerability Management
+----------------------
+
+insights-client --register ... Host get registered for insights
+--> Collect metadata, scan sys for possible security risks
+--> Cloud under "console"
+
+- Many things about secuity (errata, risks, …)
+
+Red Hat Cockpit
+----------------------
+
+systemctl enable --now cockpit.socket ... enable cockpit
+
+- For servers
+- Full configuration-mgmt tool for everything like hypervisor software
+- Manage nearly every configuration like updates, software, firewall, networking, ...
+- webconsole
+
+Plugins: dnf search cockpit-*
+
 Command Line Assistant
 ----------------------
 
