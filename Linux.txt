@@ -74,6 +74,7 @@ Additional Topics
 Curl
 Git
 HTTP-Server
+Cloud-Init
 Red Hat specific (Registration, Command Line Assistant) 
 
 ------------------------------------------------------------------------------------------------------------------------------
@@ -2590,6 +2591,44 @@ SSL-Certificat and Certbot
 --> secure connection (https)
 
 --> https://certbot.eff.org/instructions?ws=apache&os=pip&tab=wildcard
+
+------------------------------------------------------------------------------------------------------------------------------
+Cloud-Init
+------------------------------------------------------------------------------------------------------------------------------
+
+- image, which can configure and install a systeme automatically
+- load it as img-file
+- not supported by every distro, but for the most like Debian- and Red Hat-based
+- not mounted as CDROM, mount as DISK
+--> with script full automation of disk
+
+>>
+#cloud-config
+users:
+  - name: rl
+    sudo: ['ALL=(ALL) NOPASSWD:ALL']
+    groups: sudo
+    shell: /bin/bash
+    ssh_authorized_keys:
+      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINMoSFOPP8P0omZCr4pDebF0alwXxv4A569RhzalamLr rl_default
+    lock_passwd: false
+
+chpasswd:
+  list: |
+    rl:1234
+  expire: false
+
+ssh_pwauth: true  
+      
+package_update: true
+package_upgrade: true
+
+runcmd:
+  - touch helloworld.txt
+<<
+
+Information: don't forget to set password!
+Information: first comment very important!
 
 ------------------------------------------------------------------------------------------------------------------------------
 Red Hat specific
