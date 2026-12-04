@@ -5,7 +5,7 @@ LINUX
 ------------------------------------------------------------------------------------------------------------------------------
 
 Table of content:
-----------------------
+---------------------
 
 Work with bash
 ---------------------
@@ -421,11 +421,13 @@ Editors
 ------------------------------------------------------------------------------------------------------------------------------
 
 Nano
--------------------
+---------------------
+
 nano <file/filedirectory>
 
 VIM
--------------------
+---------------------
+
 vim <file/filedirectory>
 vi -r myfile ... Start and edit myfile in recovery mode from a system crash
 
@@ -493,6 +495,7 @@ f/F<word> find word (number before: third/fourth/...)
 
 emacs
 --------------------
+
 emacs myfile ... Start emacs and edit myfile
 CTRL-x i ... Insert prompted for file at current position
 CTRL-x s ... Save all files
@@ -533,7 +536,7 @@ Creating executable files
 ------------------------------------------------------------------------------------------------------------------------------
 
 Create file first (best practice: .sh)
---------------------
+---------------------
 
 write
 #!/bin/bash ... on first line (link to executable commands in system)
@@ -544,7 +547,7 @@ chmod +x test.sh ... giving permissions to execute
 #comment
 
 Variables
---------------------
+---------------------
 var='Hello World'
 anothervar=$var                 #! no Spaces between =
 varb=$var' connect'             #--> varb='Hello World connect'
@@ -552,14 +555,14 @@ varb=$var' connect'             #--> varb='Hello World connect'
 varcommand=$(command)           #output saved in variable
 
 function
---------------------
+---------------------
 function fkt {
 echo "hi"
 }
 fkt
 
 parameters
---------------------
+---------------------
 
 $1 $2 $3 [...] ... call parameters
 
@@ -574,7 +577,7 @@ args=("$@") ... save parameters in an array
 echo ${args[0]} ${args[1]} ${args[2]} ... call values in array
 
 if-statement
---------------------
+---------------------
 
 --> see more on man test
 
@@ -604,7 +607,7 @@ echo "Hi"
 fi                              #to finish the if-statement
 
 case
---------------------
+---------------------
 
 case $ANSWER in
 
@@ -624,7 +627,7 @@ case $ANSWER in
 esac                            #to finish the case
 
 loops
---------------------
+---------------------
 
 for f in $( ls /etc/ ); do
 echo $f
@@ -641,7 +644,7 @@ echo "Ergebnis: $ergebnis"
 done
 
 interaction
---------------------
+---------------------
 
 read -p "Bitte geben Sie zwei Integer-Werte ein: " x y
 ergebnis=$(( x * y ))
@@ -689,7 +692,7 @@ Package Manager RPM / DNF
 for Red Hat Enterprise Linux, Fedora, CentOS, AlmaLinux, openSUSE, ...
 
 Useful
---------------------
+---------------------
 
 dnf history ... show changes/last commands
 dnf -y history rollback <ID-number> ... change back to state, after ID <number>
@@ -697,7 +700,7 @@ dnf -y history rollback <ID-number> ... change back to state, after ID <number>
 dnf needs-restating -r
 
 Install packages
---------------------
+---------------------
 
 dnf install <package> ... with dependencies, also alredy donloaded
 dnf -y install <package>
@@ -707,14 +710,14 @@ dnf reinstall <package>
 rpm -i <package>.rpm ... without dependencies
 
 Remove packages
---------------------
+---------------------
 
 dnf remove <package> ... with dependencies
 dnf -y remove <package>
 rpm -e <package.rpm> ... without dependencies
 
 Search and find packages
---------------------
+---------------------
 
 dnf list ... list all installed packages
 rpm -qa ... same
@@ -727,14 +730,14 @@ rpm -qf <file> ... What package is file part of?
 rpm -ql <packages> ... list files which from this package
 
 Information about packages
---------------------
+---------------------
 
 rpm -qil <package> ... information about package
 rpm -q --scripts <package> ... shows installation script
 rpm -q --changelog <package> ... shows changelog
 
 Verification
---------------------
+---------------------
 
 rpm -V <package> ... (verify) check package against expected files; attributes:
 S - file Size differs
@@ -748,7 +751,7 @@ T - mTime differs
 P - caPabilities differ
 
 Updates
---------------------
+---------------------
 
 dnf list updates ... show updates
 dnf updateinfo list ... show update information and errata
@@ -759,7 +762,7 @@ dnf update --security ... only security fixes
 dnf update --sec-severity=Important --sec-severity=Critical ... highest priority
 
 Repositories
---------------------
+---------------------
 
 dnf repolist ... show enabled repositories
 -v ... show more information
@@ -770,7 +773,7 @@ dnf repolist ... show enabled repositories
 Information: highest version wins when more than one package with same name or lowest priority (see next subsection)
 
 Other repositories
---------------------
+---------------------
 
 dnf config-manager ... general command
 --add-repo <file or url> ... add and enable repository
@@ -802,7 +805,7 @@ gpkey ... for experiments okay, when optional; only when gpcheck=1, (e.g. in ISO
 Information: take care about the "/" in baseurl, e.g. =file:///mnt/iso/repo
 
 Special
---------------------
+---------------------
 
 dnf download <package, url or file> ... download a package into current dir
 --downloaddir ... download a package into given dir
@@ -810,7 +813,7 @@ dnf download <package, url or file> ... download a package into current dir
 --alldeps ... download all dependencies, regardless of already existing packages
 
 Red Hat Errata
---------------------
+---------------------
 
 Red Hat Bug Advisory (RHBA)
 Red Hat Enhancement Advisory (RHEA)
@@ -825,7 +828,7 @@ isolated packages, independent from host
 flatpak ... general command
 
 Basics
---------------------
+---------------------
 
 list ... list all packages
 repair ... repair broken packages
@@ -833,7 +836,7 @@ history ... show history of Flatpak actions
 search <text> ... search for packages
 
 Installation
---------------------
+---------------------
 
 install <remote> <package, location, url> ... install a package, remote ... reppository, e.g. "flathub", optional
 -u / --user ... install it as a per-user installation
@@ -844,7 +847,7 @@ uninstall <package> ... uninstall
 run <package> ... runs a Flatpak package in a sandbox environment
 
 Repositories
---------------------
+---------------------
 
 repo <location, url, file> ... show information about repo
 remotes ... list known remote repositories
@@ -928,7 +931,7 @@ pstree (in {} --> threats)
 load average: w, top, uptime
 
 Background Jobs
---------------------
+---------------------
 
 <command> & ... e.g. updatedb &; put command in background
 
@@ -954,7 +957,7 @@ tuned ... activate
 -l <file> ... log, when no log file specified: /var/log/tuned/tuned.log
 
 Profiles
---------------------
+---------------------
 
 tuned-adm ... general command
 
@@ -973,7 +976,7 @@ profile <profile> ... switch to given profile; can give more than one profile: i
 off ... unload tunings/profiles
 
 Own Profiles
---------------------
+---------------------
 
 can create own profiles (or copy and change existing ones) --> man tuned-adm 
 predefined: /usr/lib/tuned/profiles/ ; from user: /etc/tuned/profiles/
@@ -983,7 +986,7 @@ Booting the system and GRUB
 ------------------------------------------------------------------------------------------------------------------------------
 
 Configurations
-----------------------
+---------------------
 
 after initializing the hardware, GRUB2 will boot, GRUB2 starts the OS
 --> menu, where you can choose different OS or some secure-boot options
@@ -1004,7 +1007,7 @@ grubby ... for configuring grub (and zipl)
 --> kernel-path can be ALL --> all kernels
 
 Targets
-----------------------
+---------------------
 
 target ... group of units; desired state of system
 Importent targets: graphical.target (GUI + Console), multi-user.target (Console), rescue.target (minimum)
@@ -1020,7 +1023,7 @@ to start in a target while booting:
 3. Ctl+x; system is booting
 
 Reset Root-Password without permissions
-----------------------
+---------------------
 
 requirments: GRUB not hidden, no encrypted disk, no GRUB-password, physical access
 sometimes: Secure Boot-Safety disable, unlocked firmware
@@ -1051,7 +1054,7 @@ Templating Images
 ------------------------------------------------------------------------------------------------------------------------------
 
 Bootc
---------------------
+---------------------
 
 Configuration file for describing OS
 --> switch OS with apps, configurations, settings, ...
@@ -1083,7 +1086,7 @@ Logging (Journalctl, ausearch)
 ------------------------------------------------------------------------------------------------------------------------------
 
 journalctl
---------------------
+---------------------
 
 journalctl ... show logs, easier to read
 -r ... reverse order
@@ -1101,7 +1104,7 @@ journalctl | grep <word> ... filtering
 journalctl | tail ... last entries
 
 ausearch
---------------------
+---------------------
 
 ausearch ... show logs, raw file, more detailed
 -ts <time> ... search for events before given time (date - time), words also possible: now, recent, this-hour, this-week, today, yesterday ...
@@ -1110,7 +1113,7 @@ ausearch ... show logs, raw file, more detailed
 -i ... interpret numeric values to text, e.g. UID to Name
 
 logger
---------------------
+---------------------
 
 logger <message> ... write <message> in log
 -i ... log PID with each line
@@ -1123,7 +1126,7 @@ Automated Jobs
 ------------------------------------------------------------------------------------------------------------------------------
 
 Cron
---------------------
+---------------------
 
 1. -- Preparing (Example)
 
@@ -1175,7 +1178,7 @@ e.g. the following line in crontab will execute the program /bin/prog.sh every s
 crontab -e ... write crontask direct into crontable
 
 At
---------------------
+---------------------
 
 at starts execution at a specific designated later time
 
@@ -1213,7 +1216,7 @@ CTRL-D
 atq
 
 Sleep
---------------------
+---------------------
 
 sleep NUMBER[SUFFIX]...
 
@@ -1227,7 +1230,7 @@ d ... for days
 sleep delays execution for a specific period, while at starts execution at a specific designated later time
 
 Systemd-Units
---------------------
+---------------------
 
 to manage it like a normal process
 see more here: https://devops.aibit.im/de/article/how-to-create-manage-systemd-timer-units
@@ -1301,21 +1304,21 @@ Compressing
 ------------------------------------------------------------------------------------------------------------------------------
 
 gzip
------------------
+---------------------
 
 gzip *	... Compresses all files in the current directory; each file is compressed and renamed with a .gz extension
 gzip -r <project>	... Compresses all files in the <project> directory, along with all files in all of the directories under <project>
 gunzip <file> ...	De-compresses <file> found in the file <file>.gz. Under the hood, the gunzip command is actually the same as gzip –d
 
 bzip2
------------------
+---------------------
 
 bzip2 probably no longer in use
 bzip2 *	... Compresses all of the files in the current directory and replaces each file with a file renamed with a .bz2 extension
 bunzip2 *.bz2	... Decompresses all of the files with an extension of .bz2 in the current directory. Under the hood, bunzip2 is the same as calling bzip2 -d
 
 xz
------------------
+---------------------
 
 xz *	... Compresses all of the files in the current directory and replaces each file with one with a .xz extension
 xz <file>	... Compresses <file> into <file>.xz using the default compression level (-6), and removes <file> if compression succeeds
@@ -1324,14 +1327,14 @@ xz -dcf <file1>.txt <file2>.txt.xz > <file3>.txt	... Decompresses a mix of compr
 xz -d *.xz ...	Decompresses the files compressed using xz
 
 zip
------------------
+---------------------
 
 zip <backup> *	... Compresses all files in the current directory and places them in the <backup>.zip.
 zip -r <backup>.zip ~	... Archives your login directory (~) and all files and directories under it in <backup>.zip.
 unzip <backup>.zip	... Extracts all files in <backup>.zip and places them in the current directory.
 
 tar
------------------
+---------------------
 
 tar -cvf /tmp/<backup>.tar <source path>
 tar xvf <dir>.tar	... Extract all the files in <dir>.tar into the <dir> directory
@@ -1358,7 +1361,7 @@ su -login <usr> ... same like su - <usr>
 --> exit or Ctl+D ... logout
 
 Managing Users
-----------------------
+---------------------
 
 useradd bjmoose ... add user
 -m ... create homedir
@@ -1388,7 +1391,7 @@ loginctl show-user <user> ... show some login information
 /etc/login.defs ... configuration file, e.g. password expiry date (PASS_MAX_DAYS)
 
 Group Users
-----------------------
+---------------------
 
 groupadd <name> ... new group
 groupmod -n <new> <old> ... rename group
@@ -1457,7 +1460,7 @@ representation with numbers: +2 before usual permissions, e.g. "2755"
 --> new files get gid as owner
 
 Finding Permission
-----------------------
+---------------------
 
 find -perm 755 ... files with exact this permission
 find -perm -755 ... this or more permissions
@@ -1465,7 +1468,7 @@ find -perm -755 ... this or more permissions
 find -perm -755 -type f -exec chmod 600 {} \; ... every founded file --> change permission to 600
 
 Access Control Lists (ACL)
-----------------------
+---------------------
 
 for granular permission-administration
 
@@ -1496,7 +1499,7 @@ setfacl -d -m u:tom:rX dir ... tom can access dir and all subdirs and subfiles i
 setfacl -x g:staff file ... removing acl entry from group staff
 
 sudo
-----------------------
+---------------------
 
 --> general information: section "More rights"
 
@@ -1541,7 +1544,7 @@ Network settings
 ------------------------------------------------------------------------------------------------------------------------------
 
 iptables
-----------------------
+---------------------
 
 ip addr show ... show information
 ip addr show <interface> ... show information of specific interface
@@ -1555,7 +1558,7 @@ iptables -L ... show ip tables
 ip route show ... show more
 
 nftables
-----------------------
+---------------------
 
 add rule in nftable "inet filter", in chain input, icmp-Protocol will be dropped
 nft add rule inet filter input ip protocol icmp drop 
@@ -1575,14 +1578,14 @@ nft add rule inet filter input ip saddr @blacklist drop
 nft add rule inet filter input tcp flags syn limit rate over 10/seconds \ add @blacklist { ip saddr } drop 
 
 Interfaces
-----------------------
+---------------------
 
 /etc/network/interfaces ... configure without networkmanager
 
 auto <interface> ... activates interface after boot automatically
 
 NetworkManager
-----------------------
+---------------------
 
 Profile ... how interface behave
 
@@ -1611,7 +1614,7 @@ nmcli con del <profile> ... delete profile
 --> man nmcli-examples
 
 DNS
-----------------------
+---------------------
 
 define Hostnames under /etc/hosts 
 --> pay attention to the comments #
@@ -1625,7 +1628,7 @@ getent hosts <hostname> ... show the IP-Address of hostname
 nmcli con modify <interface> +ipv4.dns <IP> ... add DNS-Server
 
 Network Name Spaces
-----------------------
+---------------------
 
 ip netns add <name> ... add Network Nmespace 
 
@@ -1642,7 +1645,7 @@ ip address show
 link/ether 96:97:d1:7c:42:f6 brd ff:ff:ff:ff:ff:ff link-netns netTwo
 
 Ports
-----------------------
+---------------------
 
 possible with netstat
 
@@ -1657,7 +1660,7 @@ ss ... a list of open non-listening sockets (e.g. TCP/UNIX/UDP) that have establ
 --> port set to listen --> Firewall / SELinux
 
 Ping
-----------------------
+---------------------
 
 for debugging
 
@@ -1669,7 +1672,7 @@ ping <IP>
 
 
 LLDP (lldpd)
-----------------------
+---------------------
 
 debugging of physical network on layer 2 (and not 3)
 has to be installed on both systems
@@ -1683,7 +1686,7 @@ Firewall (Firewalld)
 ------------------------------------------------------------------------------------------------------------------------------
 
 Concept
-----------------------
+---------------------
 
 Firewalld works with zones, in which services and access to ports are allowed or not
 --> e.g. public, home, trusted, drop, ...
@@ -1691,7 +1694,7 @@ Firewalld works with zones, in which services and access to ports are allowed or
 --> man firewalld for conceps
 
 General
-----------------------
+---------------------
 
 firewall-cmd ... general control over firewalld (man firewall-cmd)
 
@@ -1699,7 +1702,7 @@ firewall-cmd ... general control over firewalld (man firewall-cmd)
 --permanent ... will remember after reboot or reload
 
 Show Information
-----------------------
+---------------------
 
 --state ... schow status of firewalld
 --get-default-zone
@@ -1716,7 +1719,7 @@ Show Information
 --> there some more specifications, e.g. allowed protocols and ports
 
 Managing
-----------------------
+---------------------
 
 Routing information: rules priority in this order Source, Interface, Default Zone/Interface
 --> when IP mathes source, this ruleset (no other)
@@ -1745,7 +1748,7 @@ Information: Have to be managed by NetworkManager - otherwise, it behaves differ
 --reload ... update settings and refresh
 
 Rich Language
-----------------------
+---------------------
 
 more complex firewall settings, extends the current zone elements
 
@@ -1788,7 +1791,7 @@ drop
 --> every can limit, for logging; limit value="<value>"; e.g. 2/m --> 2 per minute
 
 Port forwarding
-----------------------
+---------------------
 
 --> rich rules for more controll
 --> firewall-cmd possible
@@ -1803,7 +1806,7 @@ Remote Control (SSH, transfering files)
 ------------------------------------------------------------------------------------------------------------------------------
 
 Connection - The Basics
--------------------
+---------------------
 
 ssh <user>@<connection> ... IP or dns-name; ssh <ip> possible too
 exit ... ending a session
@@ -1815,7 +1818,7 @@ sshd -t ... test mode
 /etc/ssh/ssh_config ... configuration path --> e.g. deactivate password authentification
 
 Configure SSH-keys
--------------------
+---------------------
 
 Client / local site:
 ssh-keygen -t ed25519 -C <comment> ... generate keys
@@ -1832,7 +1835,7 @@ now on remote site: --> ssh <IP> --> Asking for passphrase now :D
 ls -la .ssh/<...>authorized_keys ... keys stored here (for Linux)
 
 Tips
--------------------
+---------------------
 
 Information: for <e.g. ansible>: add a new key (not the key from user)
 --> Watch out, what's prompted: sometimes original and not <e.g. ansible>-passphrase
@@ -1843,7 +1846,7 @@ eval $(ssh-agent) && ssh-add ... ask for passphrase and save it in ssh-agent
 --> no more typing the passphrase ... but not really permanent
 
 SCP
--------------------
+---------------------
 
 transfering files via ssh
 
@@ -1852,7 +1855,7 @@ scp <source file> <destination file> ... ssh copy
 --> source or destination can be remote
 
 SFTP
--------------------
+---------------------
 
 transfering files via ssh
 
@@ -1884,13 +1887,13 @@ Administration settings
 ------------------------------------------------------------------------------------------------------------------------------
 
 Change Hostname
-----------------------
+---------------------
 
 hostnamectl ... show status (also: hostnamectl status)
 hostnamectl hostname <new hostname> ... new hostname (also with "")
 
 Change time
-----------------------
+---------------------
 
 Chrony ... time service
 
@@ -1907,13 +1910,13 @@ set-timezone <timezone> ... set timezone
 --> more in man timedatectl
 
 Time Convertion
-----------------------
+---------------------
 
 date -d "Dec 12 2014 15:00:00" +%s ... to epoch time
 date --date @1418414400 ... from epoch time
 
 NTP server
-----------------------
+---------------------
 
 --> useful for enterprise users
 
@@ -1939,7 +1942,7 @@ Managing Storage
 ------------------------------------------------------------------------------------------------------------------------------
 
 Basics
-----------------------
+---------------------
 
 lsblk ... shows devices, partitions and mountpoints (most mentioned as "device")
 -f ... shows file system and UUID
@@ -1950,7 +1953,7 @@ df ... information about file system space usage
 df <mountpoint> ... shows only mountpoint
 
 Mounting
-----------------------
+---------------------
 
 mount <device, remote> <mountpoint> ... will attach the filesystem contained in the disk partition associated with the <device>, e.g. /dev/sda5, device node into the filesystem tree at the mount point (makes a file system in this directory)
 Information: Mountpoints typically under /mnt --> create a dir, e.g. /mnt/ssd_backup !
@@ -1964,7 +1967,7 @@ findmnt <mountpoint> ... shows mounted device
 --verify ... search for errors
 
 fstab
-----------------------
+---------------------
 
 Making mounting permanent
 --> man fstab !
@@ -1994,7 +1997,7 @@ Attention: Don't test it with a reboot (could go into safety mode)!
 3. reboot system, when no failure, control with df
 
 Directory Information (Mounting)
-----------------------
+---------------------
 
 partition sda is very often your root-sys!
 other devices often sdb, sdc, ... ; sda2, sda3, ... numbers other partitions on device
@@ -2007,7 +2010,7 @@ Troubleshooting, when device is not under /dev:
 - journalctl -k for kernel errors
 
 autofs
-----------------------
+---------------------
 
 Mounting on demand - mounted, when user want to access, then umount
 --> good for many mounts, mountmanaging, when many servers, but not every server is permanent reachable --> more performance while booting
@@ -2029,7 +2032,7 @@ systemctl reload autofs ... restart service, so changes can take effect
 Information: owner of files in share are "nfs"
 
 File Systems
-----------------------
+---------------------
 
 mkfs <device> ... create a file system on device (mountpoint), usually for hard disks; default filesystem ext2
 -t ... specifies filesystem; e.g. ext2, ext4, xfs
@@ -2065,7 +2068,7 @@ How to attach an empty storage:
 - now usable
 
 Creating partitions
-----------------------
+---------------------
 
 fdisk <device> ... interactive, device has to be free
 
@@ -2078,7 +2081,7 @@ parted <device> mkpart <name> <start> <end> ... name or type (for GPT name, for 
 parted rm <device> <partition number> ... remove Partition >partition number>
 
 Network File Share (NFS)
-----------------------
+---------------------
 
 Create NFS-Share:
 
@@ -2124,7 +2127,7 @@ Logical Volume Group (LVM)
 --> extends chapter "Managing Storage"
 
 Show Informations
-----------------------
+---------------------
 
 Physical Volume (PV) ... physical storage, partition
 Volume Group (VG) ... groups every physical volume
@@ -2140,7 +2143,7 @@ vgdisplay
 lvdisplay
 
 Creation
-----------------------
+---------------------
 
 pvcreate <device> ... initializes PV on a device, to belong to LVM; will overwrite partition!
 Reminder: Devices (lsblk) under /dev
@@ -2158,7 +2161,7 @@ lvcreate -n <name> -L <size> <VG> ... creates logical volume; minimum
 /dev/mapper ... shows links from mapper
 
 Extending Storage
-----------------------
+---------------------
 
 lvextend -L +<size> <LV> ... extend LV, size e.g. +300M
 --> LV path or LV name (Attention: LV name not unique! (only in VG), VG/LV or mapper-path possible too)
@@ -2173,20 +2176,20 @@ resize2fs <device> ... for ext4, extend file system on hole device
 vgextend <name> <device> ... extends VG with <device>, when VG exists; will pvcreate on device automatically, when pvcreate was not made before
 
 Shrink Storage
-----------------------
+---------------------
 
 xfs cannot shrink!
 only ext4, but have to be unmounted; fs first, then LV (can delete data permanently!)
 lvextend -L -<size> <LV> ... extend LV, size e.g. -300M; LV name or LV path
 
 Removing a device
-----------------------
+---------------------
 
 pvmove <device> ... move data from <device> to another PV
 --> then remove
 
 Removing / Deleting
-----------------------
+---------------------
 
 unmount LV first! Don't forget /etc/fstab
 
@@ -2210,7 +2213,7 @@ sestatus ... information about status of SELinux
 /etc/selinux/config ... Configuration file
 
 Contexts
-----------------------
+---------------------
 
 every service is only allowed to access, when context is correct - even if the permissions are correct!
 
@@ -2237,7 +2240,7 @@ restorecon <file/dir> ... restore/correct contexts; used, when context edited wi
 chcon -t <context-type> <file/dir> ... same like semanage, but without creating a rule in policy (restorecon would remove this change, because there is no policy rule); new files in a dir would not inherit the context
 
 Booleans
-----------------------
+---------------------
 
 Boolean Policy Rules
 
@@ -2257,7 +2260,7 @@ dnf install selinux-policy-doc
 --> man <service>_selinux (--> man -k)
 
 Ports
-----------------------
+---------------------
 
 every service is only allowed to access specific ports
 
@@ -2275,7 +2278,7 @@ Containerisation (Podman / Docker)
 ------------------------------------------------------------------------------------------------------------------------------
 
 Concept
-----------------------
+---------------------
 
 containerisation, but deamonless unlike docker
 --> rootless (more secure) (you can use it without sudo --> use your dir and not root)
@@ -2287,7 +2290,7 @@ containerisation, but deamonless unlike docker
 pods --> allowing multiple containers to be managed as a group
 
 Docker
-----------------------
+---------------------
 
 this guide handles Podman in detail, Docker has the same syntax (instead of podman use docker)
 --> https://quickref.me/docker
@@ -2295,7 +2298,7 @@ this guide handles Podman in detail, Docker has the same syntax (instead of podm
 Information: On Red Hat machines, Podman is pre-installed and cannot used parallel with docker
 
 General commands and documentation
-----------------------
+---------------------
 
 podman ... general command
 --version ... version
@@ -2306,7 +2309,7 @@ man containers.conf ... see configuration file documentation (and where it is lo
 info ... show information
 
 Images
-----------------------
+---------------------
 
 search <keyword> ... search for an image
 image inspect <imagename> ... show informations about image
@@ -2318,7 +2321,7 @@ rmi <image> ... remove image from local image storage
 information: ubi10 image from RH provides an "Universal Base Image" for containers (current version 10); good starting point
 
 Login and more images
-----------------------
+---------------------
 
 --> Sometimes, the images in registry dosn't fit in the specifications
 --> login to quay.io, registry.redhat.io (not registry.access.redhat.io), ... to download specific images
@@ -2339,7 +2342,7 @@ load <file> ... load an image from image file to local image storage --> now usa
 --> nescessary for systems without registry
 
 Own Images
-----------------------
+---------------------
 
 build ... create an image from a file
 -t <name> ... tag the image (default: latest)
@@ -2355,7 +2358,7 @@ CMD [<cmd>] ... Default command after start Container
 --> after change, don't forget rebuild!
 
 Show information
-----------------------
+---------------------
 
 <container> ... can be a list, e.g. con1 con2 ... name or id
 
@@ -2368,7 +2371,7 @@ inspect <container> ... show configuration (filter with grep)
 logs <container> ... show logs of container
 
 Create containers
-----------------------
+---------------------
 
 run <image> ... create container
 --name <name> ... give container a name, don't forget "", when name not one word
@@ -2384,7 +2387,7 @@ attach <container> ... bring container back in foreground (when started with -d)
 -v <host-dir>:<container-dir>:<options> ... rw/ro; relabel host-DIR requiered for SELinux: z ... shared (other container can use too); Z ... private (only this container)
 
 Managing containers
-----------------------
+---------------------
 
 run <image> <cmd> ... to execute a cmd (in ubi10)
 
@@ -2403,7 +2406,7 @@ rename <container> <new name> ... rename an existing container
 update <options> <container> ... add some configuration, comparible with run
 
 Ports
-----------------------
+---------------------
 
 run -p <port1>:<port2> ... publish port, forwarding port to container; port1 --> port, which should be reachable (e.g. 8082, 87465); port2 --> port, which is actual reachable from container (e.g. 80, 8080)
 -P ... publish all ports
@@ -2411,7 +2414,7 @@ run -p <port1>:<port2> ... publish port, forwarding port to container; port1 -->
 Information: Podmam (and other unprevileged services) are not allowed to use port 1024 and below
 
 Environment Variables
-----------------------
+---------------------
 
 run -e <var> <value> <image> ... give an environment variable to container (most images configurable with it)
 run --env-file <file> <image> ... give a file contains many environment variables (one each line) to container
@@ -2426,7 +2429,7 @@ secret create <var> <value> ... give container a secret; value can be a file, wh
 --env=true ... use secret as environment variable
 
 Quadlets / Automation with Systemd
-----------------------
+---------------------
 
 --> man podman-systemd.unit
 --> man podman-container.unit
@@ -2466,7 +2469,7 @@ loginctl enable-linger <user> ... process manager starts with boot and ends when
 loginctl disable-linger <user>
 
 More Automation
-----------------------
+---------------------
 
 --> describes and starts hole environment
 --> Podman: not per default available --> recommended to use Pods
@@ -2491,26 +2494,26 @@ Git
 --> https://www.atlassian.com/git/glossary#commands
 
 Configuration
-----------------------
+---------------------
 
 git config --global user.name "<username>"
 git config --global user.email "<email>"
 git config --global init.defaultBranch "main" ... default default Branch, in general "main"
 
 Create Repository
-----------------------
+---------------------
 
 git init  ... creates a Git repository in the working directory
 
 git add <file> ... git tracks now this file
 
 Commit
-----------------------
+---------------------
 
 git commit -am "<description>"
 
 Branches
-----------------------
+---------------------
 
 git branch <branch name> ... create new branch in working dir
 git checkout <branch_name> ... change to new branch
@@ -2528,7 +2531,7 @@ HTTP-Server
 ------------------------------------------------------------------------------------------------------------------------------
 
 Simple Setup
-----------------------
+---------------------
 
 --> https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html/deploying_web_servers_and_reverse_proxies/setting-apache-http-server_deploying-web-servers-and-reverse-proxies
 
@@ -2550,7 +2553,7 @@ Information: SELinux context must be "httpd_sys_content_t", default in /var/www
 httpd -S ... show information
 
 Configuration
-----------------------
+---------------------
 
 /etc/httpd/conf/httpd.conf ... configuration file
 --> DocumentRoot, default route for files
@@ -2578,7 +2581,7 @@ Listen 80
 --> don't forget port-forwarding (--> Firewall) or enabling port (--> Firewall; --> SELinux (right context))
 
 Security configuration
-----------------------
+---------------------
 
 semanage fcontext -a -t httpd_sys_content_t "<dir>(/.*)?" ... set right context, when not correct
 restorecon -Rv <dir> ... don't forget to apply changes
@@ -2586,7 +2589,7 @@ restorecon -Rv <dir> ... don't forget to apply changes
 firewall-cmd --permanent --add-port=<port>/tcp ; firewall-cmd --reload ... open port
 
 SSL-Certificat and Certbot
-----------------------
+---------------------
 
 --> secure connection (https)
 
@@ -2635,7 +2638,7 @@ Red Hat specific
 ------------------------------------------------------------------------------------------------------------------------------
 
 Registration
-----------------------
+---------------------
 
 subscription-manager status ... sho current status of registration
 
@@ -2647,7 +2650,7 @@ subscription-manager repos --list-enabled ... show Red Hat repos, which are enab
 --> also known as Content Delivery Manager (CDN)
 
 Vulnerability Management
-----------------------
+---------------------
 
 insights-client --register ... Host get registered for insights
 --> Collect metadata, scan sys for possible security risks
@@ -2656,7 +2659,7 @@ insights-client --register ... Host get registered for insights
 - Many things about secuity (errata, risks, …)
 
 Red Hat Cockpit
-----------------------
+---------------------
 
 systemctl enable --now cockpit.socket ... enable cockpit
 
@@ -2668,7 +2671,7 @@ systemctl enable --now cockpit.socket ... enable cockpit
 Plugins: dnf search cockpit-*
 
 Command Line Assistant
-----------------------
+---------------------
 
 AI system inside Red Hat Enterprise Linux
 
