@@ -43,7 +43,7 @@ Templating Images (bootc)
 Swap
 Logging (Journalctl, ausearch, logger)
 
-Automation and more advanced stuff
+For more efficiency
 ---------------------
 
 Automated Jobs (cron, At, sleep, Systemd-Units)
@@ -73,6 +73,7 @@ Additional Topics
 
 Curl
 Git
+HTTP-Server
 Red Hat specific (Registration, Command Line Assistant) 
 
 ------------------------------------------------------------------------------------------------------------------------------
@@ -1508,7 +1509,7 @@ NEVER CHANGE SUDOERS WITHOUT VISUDO!
 /etc/sudoers ... configuration file
 
 visudo -f /etc/sudoers.d/<file> ... drop in file as extension of normal configuration file --> <file> ... whatever you want
---> better for configuration and managing
+--> better for configuration and managing; recommended
 
 --> priority of rules ... order of entries
 
@@ -1516,6 +1517,7 @@ in file:
 <usr>    <host>=(<as which user>:<as which group>)    <cmd>
 --> instead of users: %<group> possible
 --> <host> ... in general "ALL"
+--> <cmd> ... always as absolute path, e.g. /usr/bin/systemctl restart httpd
 --> e.g. root    ALL = (ALL:ALL)    ALL ... user root can do anything as everyone
 
 NOPASSWD: ... in front of <cmd>; no sudo-password requiered
@@ -1651,6 +1653,7 @@ ss ... a list of open non-listening sockets (e.g. TCP/UNIX/UDP) that have establ
 --> sudo shows process names
 
 --> port-forwarding --> Firewall
+--> port set to listen --> Firewall / SELinux
 
 Ping
 ----------------------
@@ -1791,6 +1794,7 @@ Port forwarding
 
 firewall-cmd --add-forward-port port=<port>:proto=<protocol>:toport=<port>:toaddr=<IP> ... toport and toaddr optional
 --timeout <time> ... <number>s/m/h --> specific delay, default seconds; then no --permanent
+
 firewall-cmd --remove-forward-port port=<port>:proto=<protocol>:toport=<port>:toaddr=<IP> ... toport and toaddr optional
 
 ------------------------------------------------------------------------------------------------------------------------------
@@ -1956,6 +1960,7 @@ Information: mounted device have to have file system
 umount <mountpoint> ... NOT uNmount
 
 findmnt <mountpoint> ... shows mounted device
+--verify ... search for errors
 
 fstab
 ----------------------
@@ -1967,25 +1972,25 @@ write it in /etc/fstab
 <Device identification>   <mountpoint>   <fs type>   <options, often "defaults">   <dump, often "0">   <fsck>
 
 device identification:
-often UUID, often path is not stable!
+- often UUID (label possible too), often path is not stable!
 blkid <device> ... device path (/dev), have to have file system (!), when no device given: every device will shown
 Information: for LV path is stable because of mapper (--> LVM)
 
 options:
-often "defaults"
-sometimes ro (read.only), noexec (no execute), _netdev (network device, e.g. nfs), nofail (when disappeared, no error; only recommended for DVD, USB, ...)
+- often "defaults"
+- ro (read.only), noexec (no execute), _netdev (network device, e.g. nfs), nofail (when disappeared, no error; only recommended for DVD, USB, ...)
 
 fsck: check fs if there are any errors (in this order)
-for xfs / often default: 0
-when root and ext4: 1
-for any other file system (often ext4): 2
+--> for xfs / often default: 0
+--> when root and ext4: 1
+--> for any other file system (often ext4): 2
 
 systemctl daemon-reload ... when failure, systemd don't know the mountpoint
 
 Attention: Don't test it with a reboot (could go into safety mode)!
-- umount device
-- test it with mount -a
-- reboot system, when no failure, control with df
+1. umount device
+2. test it with mount -a
+3. reboot system, when no failure, control with df
 
 Directory Information (Mounting)
 ----------------------
@@ -2033,6 +2038,8 @@ mkfs.ext4 <device> ... short version of mkfs -t ext4 <device>
 
 mkfs.xfs <device> ... short version of mkfs -t xfs <device>
 -L <name> ... set label
+
+--> Label has same function like UUID
 
 ext4 ... default in Debian, Ubuntu, Mint; default developed with Linux-Kernel
 xfs ... default in Red Hat, Fedora, NAS-Devices ; higher performance, cannot made smaller, no recover for removed files
@@ -2144,7 +2151,7 @@ Technical: writes meta data on device, so device know to which VG
 lvcreate -n <name> -L <size> <VG> ... creates logical volume; minimum
 -L <size> ... defines size, e.g. 500M
 --> man-page really good, raid and thin provisioning possible
---> create file system and mount it!
+--> create file system and mount it (mounting with LV path or device (not LV-intern!) UUID, in general /dev/<VG>/<LV>!
 --> accessible under /<mnt dir>/<VG>/<LV> --> link made by mapper
 
 /dev/mapper ... shows links from mapper
@@ -2254,11 +2261,11 @@ Ports
 every service is only allowed to access specific ports
 
 semanage port ... editing tool for ports
--l ... list all service andtheir allowed ports (filter mit grep)
+-l ... list all service and their allowed ports (filter with grep)
 
 semanage port -a -t <service-name> -p <protocol> <port> ... add new port a service can listen to
 --> service-name --> see list
---> protocol often tcp, sometime udp --> more informations probably firewalld helpful
+--> protocol often tcp, sometimes udp --> more informations probably firewalld helpful
 --> port, e.g. 8081
 --> not shorter :)
 
@@ -2514,6 +2521,75 @@ Merging
 --> move back to branch, in which the changes should be applied (git checkout main)
 
 git merge <branch_name, from which the changes came from>
+
+------------------------------------------------------------------------------------------------------------------------------
+HTTP-Server
+------------------------------------------------------------------------------------------------------------------------------
+
+Simple Setup
+----------------------
+
+--> https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html/deploying_web_servers_and_reverse_proxies/setting-apache-http-server_deploying-web-servers-and-reverse-proxies
+
+Information: directories can be different in other distributions, tested for RHEL 10
+Information: Made with Apache 2
+
+1. Install and start httpd
+
+2. open port in firewall, e.g. firewall-cmd --permanent --add-port=80/tcp ; firewall-cmd --reload
+
+3. adding files to a dir (default /var/www/html)
+Information: files (and dirs above!) must readable by the user, where http runs; Apache runs usually as user apache
+Information: SELinux context must be "httpd_sys_content_t", default in /var/www
+
+4. restart httpd.service
+
+5. accessible under http://<ip/dns>/<file>.html
+
+httpd -S ... show information
+
+Configuration
+----------------------
+
+/etc/httpd/conf/httpd.conf ... configuration file
+--> DocumentRoot, default route for files
+
+/etc/httpd/conf.d/<file>.conf ... for more configurations, e.g. muliple sites on one server
+
+Example:
+Listen 80
+<VirtualHost *:80>
+    DocumentRoot "/var/www/example.com/"
+    ServerName example.com
+    CustomLog /var/log/httpd/example.com_access.log combined
+    ErrorLog /var/log/httpd/example.com_error.log
+</VirtualHost>
+--> Listen 80 ... port, on which Apache should open port --> port 80 is open by default in main-config
+--> *:80 ... on this IP, port 80, this configuration
+--> DocumentRoot ... this files
+
+<Directory "/srv/<dir>">
+  Require all granted
+</Directory>
+--> if you want files somewhere else than var/www
+
+--> in general, Apache listen on port 80
+--> don't forget port-forwarding (--> Firewall) or enabling port (--> Firewall; --> SELinux (right context))
+
+Security configuration
+----------------------
+
+semanage fcontext -a -t httpd_sys_content_t "<dir>(/.*)?" ... set right context, when not correct
+restorecon -Rv <dir> ... don't forget to apply changes
+
+firewall-cmd --permanent --add-port=<port>/tcp ; firewall-cmd --reload ... open port
+
+SSL-Certificat and Certbot
+----------------------
+
+--> secure connection (https)
+
+--> https://certbot.eff.org/instructions?ws=apache&os=pip&tab=wildcard
 
 ------------------------------------------------------------------------------------------------------------------------------
 Red Hat specific
