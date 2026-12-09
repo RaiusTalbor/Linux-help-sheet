@@ -228,7 +228,7 @@ Most have Live-Versions: Testing out without installing
    
 dmesg --\> show kernel messages   
    
-``echo \$?`` ... prints out exit code from previous executation   
+``echo $?`` ... prints out exit code from previous executation   
 --\> "``0``" --\> correct   
 --\> "``127``" --\> error code   
    
@@ -522,11 +522,11 @@ to end the command with either '``;``' (including the single-quotes) or ``\;``
 `h or Backspace` ... To move one character left   
 `l or Space` ... To move one character right   
 `0` ... To move to beginning of line   
-`\$` ... To move to end of line   
+`$` ... To move to end of line   
 `w` ... To move to beginning of next word   
 `:0 or 1G` ... To move to beginning of file   
 `:n or nG` ... To move to line n   
-`:\$ or G` ... To move to last line in file   
+`:$ or G` ... To move to last line in file   
 `CTRL-F or Page Down` ... To move forward one page   
 `CTRL-B or Page Up` ... To move backward one page   
 `^l` ... To refresh and center screen   
@@ -632,17 +632,17 @@ fkt
    
 #### parameters   
    
-`\$1 \$2 \$3 [...]` ... call parameters   
+`$1 $2 $3 [...]` ... call parameters   
    
-`\$0` ... call name of script   
+`$0` ... call name of script   
    
-`\$@` ... all parameters   
+`$@` ... all parameters   
    
-`\$#` ... call the count of all parameters   
+`$#` ... call the count of all parameters   
    
-`args=("\$@")` ... save parameters in an array   
+`args=("$@")` ... save parameters in an array   
    
-`echo \${args[0]} \${args[1]} \${args[2]}` ... call values in array   
+`echo ${args[0]} ${args[1]} ${args[2]}` ... call values in array   
    
 #### if-statement   
    
@@ -661,7 +661,7 @@ fkt
 
 Example:  
 ```   
-if test \$var -ne 2; then   
+if test $var -ne 2; then   
 echo "Hello"   
 elif [ condition ]; then   
 else   
@@ -671,7 +671,7 @@ fi
    
 Alternative:
 ```   
-if [ \$var -ne 2 ]; then         #!the spaces are nescessary!!!   
+if [ $var -ne 2 ]; then         #!the spaces are nescessary!!!   
 echo "Hello"   
 else   
 echo "Hi"   
@@ -681,7 +681,7 @@ fi                              #to finish the if-statement
 #### case   
 
 ``` 
-case \$ANSWER in   
+case $ANSWER in   
    
   (y | Y | yes | Yes | YES)   
     `echo "Continuing`..."   
@@ -1181,7 +1181,7 @@ If the machine is not up at 10 AM on a given day, anacron will run the job at a 
 and then create ``/tmp/myjob.sh`` containing:  
 ``` 
 #!/bin/bash   
-echo Hello I am running \$0 at \$(date)  
+echo Hello I am running $0 at $(date)  
 ``` 
    
 `chmod +x /tmp/myjob.sh` ... and make it executable   
