@@ -197,7 +197,7 @@ Most have Live-Versions: Testing out without installing
 --\> flash USB with ISO --\> Boot from USB --\> Test Distro --\> Remove or Installing from Live Version   
 (Dual Boot with Windows possible)   
    
-> [!NOTE] Information:
+> [!NOTE]
 > If you have VM, Raspberry, ... and you want to get access from remote --> use SSH   
 --\> `ssh <username>@<ip>`   
 --\> for more information: Section Remote Control   
@@ -288,7 +288,7 @@ find information through manuals
 ``info <package>``   
 ``-a`` ... use all mathing manuals   
    
-> [!NOTE] Information:
+> [!NOTE]
 > more options with emacs   
    
 ### docs   
@@ -311,7 +311,7 @@ not pre-installed (--\> Package Management)
 ``unalias`` ... undefine this command   
 ``alias`` ... show aliases   
    
-> [!NOTE] Information:
+> [!NOTE]
 > 
 > To make the alias persistent, just place it in your ``$HOME/.bashrc file``.   
    
@@ -436,7 +436,7 @@ to end the command with either '``;``' (including the single-quotes) or ``\;``
 `/usr` ... Multi-user applications, utilities and data   
 `/run` ... for programms, when they have to temporarily store important information; regenerated after every reboot   
    
-> [!NOTE] Information:
+> [!NOTE]
 > mounting other devices, ... --\> Managing Storage   
    
 ## Reading a file   
@@ -842,7 +842,7 @@ for Red Hat Enterprise Linux, Fedora, CentOS, AlmaLinux, openSUSE ...
 `--enabled <repo>` ... enable repository (there are 100000 other ways to enable repos, don't be confused)   
 `--disable <repo>` ... disable repository   
    
-> [!NOTE] Information:
+> [!NOTE]
 > highest version wins when more than one package with same name or lowest priority (see next subsection)   
    
 ### Other repositories   
@@ -874,7 +874,7 @@ gpkey=<path, where key is located>
    
 4. enable repo   
    
-> [!NOTE] Information:
+> [!NOTE]
 > take care about the "``/``" in baseurl, e.g. ``=file:///mnt/iso/repo``   
    
 ### Special   
@@ -933,7 +933,8 @@ isolated packages, independent from host
 ``DEBIAN``   
    
 3. copy sh/programm in ``helloworld/usr/bin``   
-> [!TIP] remove .sh from your executable, otherwise you have to call your programm later as "helloworld.sh" and    not "helloworld"
+> [!TIP] 
+> remove .sh from your executable, otherwise you have to call your programm later as "helloworld.sh" and    not "helloworld"
    
 4. Create file "control" under "``helloworld/DEBIAN/``":   
 ```
@@ -1384,7 +1385,7 @@ bzip2 probably no longer in use
 `tar Jcvf <dir>.tar.xz <dir>`	... Create the archive and compress with xz   
 `tar xvf <dir>.tar.gz` ... Extract all the files in \<dir>.tar.gz into the \<dir> directory   
    
-> [!NOTE] Information:
+> [!NOTE]
 > You do not have to tell tar it is in gzip format   
 
 # Administration
@@ -1413,7 +1414,7 @@ bzip2 probably no longer in use
 ``userdel <username>``   
 `-r` ... to delete home directory   
    
-> [!NOTE] Information:
+> [!NOTE]
 > Every user gets User-ID. Delete a user will delete their number --\> ID can be reused (for shared systems and permissions important --\> lock user not deleted)
    
 `passwd <usr>` ... changing password   
@@ -1479,10 +1480,10 @@ set permissions:
 `chgrp` ... editing group for file   
 `chown <usr>:<group> <file>` ... can leave usr empty   
    
-> [!NOTE] Information:
+> [!NOTE]
 > Run a executable code inside a file needs rx, because it has to read the code
   
-> [!NOTE] Information:
+> [!NOTE]
 > To cd in a dir, need x   
    
 Sticky Bit: only owner can delete   
@@ -1570,7 +1571,7 @@ in file:
 --\> NAME always capital letters   
 --\> e.g. ``User_Alias     FULLTIMERS = millert, mikef, dowdy``   
 --\> e.g. ``Cmnd_Alias    DOWN = /sbin/shutdown, /sbin/reboot, /usr/sbin/pm-suspend, /usr/sbin/pm-hibernate``   
-> [!NOTE] Information:
+> [!NOTE]
 > ",", "\", ":", "=" ... escaped with \   
    
 `Defaults timestamp_timeout = <minutes>` ... asks between every \<minute> for sudo-password (Default 15)   
@@ -1759,7 +1760,7 @@ Routing information: rules priority in this order Source, Interface, Default Zon
 `--change-interface <interface>` ... change zone of specific interface   
 `--remove-interface <interface>` ... removes interface from zone   
 `--add-interface <interface>` ... add interface to zone   
-> [!NOTE] Information:
+> [!NOTE]
 > Have to be managed by NetworkManager - otherwise, it behaves different (--\> ``man firewall-cmd``)   
    
 `--add-source <IP/MAC>` ... binds a specific MAC/IP to zone, IPset possible (:separated)   
@@ -1852,7 +1853,7 @@ now on remote site: --\> ``ssh <IP>`` --\> Asking for passphrase now :D
    
 ### Tips   
    
-> [!NOTE] Information:
+> [!NOTE]
 > for \<e.g. ansible>: add a new key (not the key from user)   
 --\> Watch out, what's prompted: sometimes original and not \<e.g. ansible>-passphrase   
 --\> for \<e.g. ansible> direct connection   
@@ -1960,10 +1961,10 @@ transfering files via ssh
 ### Mounting   
    
 `mount <device, remote> <mountpoint>` ... will attach the filesystem contained in the disk partition associated    with the \<device>, e.g. ``/dev/sda5``, device node into the filesystem tree at the mount point (makes a file system in this directory)
-> [!NOTE] Information:
+> [!NOTE]
 > Mountpoints typically under ``/mnt`` --\> create a dir, e.g. ``/mnt/ssd_backup`` ! 
    
-> [!NOTE] Information:
+> [!NOTE]
 > mounted device have to have file system   
 
 `-a` ... mount all --\> ``/etc/fstab``   
@@ -1985,7 +1986,7 @@ write it in /etc/fstab
 device identification:  
 often UUID (label possible too), often path is not stable!   
 `blkid <device>` ... device path (/dev), have to have file system (!), when no device given: every device will    shown
-> [!NOTE] Information:
+> [!NOTE]
 > for LV path is stable because of mapper (--\> LVM)   
    
 options:   
@@ -1999,7 +2000,8 @@ fsck: check fs if there are any errors (in this order)
    
 `systemctl daemon-reload` ... when failure, systemd don't know the mountpoint   
    
-> [!WARNING] Don't test it with a reboot (could go into safety mode)!   
+> [!WARNING] 
+> Don't test it with a reboot (could go into safety mode)!   
 1. umount device   
 2. test it with ``mount -a``   
 3. reboot system, when no failure, control with df   
@@ -2021,7 +2023,7 @@ Troubleshooting, when device is not under ``/dev``:
 Mounting on demand --> mounted, when user want to access, then umount   
 --\> good for many mounts, mountmanaging, when many servers, but not every server is permanent reachable --\> more performance while booting   
    
-> [!NOTE] Information:
+> [!NOTE]
 > directories will be created by autofs   
    
 `/etc/auto.master.d/<name>.autofs` ... Master-Map, managing dirs, set the rules for the mounts, \<name> --\>    whatever you want
@@ -2036,7 +2038,7 @@ Mounting on demand --> mounted, when user want to access, then umount
    
 `systemctl reload autofs` ... restart service, so changes can take effect   
    
-> [!NOTE] Information:
+> [!NOTE]
 > owner of files in share are "``nfs``"   
    
 ### File Systems   
@@ -2063,7 +2065,7 @@ Mounting on demand --> mounted, when user want to access, then umount
    
 `apfs` ... Apple Devices   
    
-> [!NOTE] Information:
+> [!NOTE]
 >
 >`Ceph` ... distributed file system (Proxmox)   
 >`NFS` ... Network File System   
@@ -2168,7 +2170,8 @@ Technical: writes meta data on device, so device know to which VG
    
 `lvextend -L +<size> <LV>` ... extend LV, size e.g. +300M   
 --\> LV path or LV name (
-  > [!WARNING] LV name not unique! (only in VG), VG/LV or mapper-path possible too
+> [!WARNING] 
+> LV name not unique! (only in VG), VG/LV or mapper-path possible too
      
 `lvextend -L <size> <LV>` ... resize exactly on size   
 `lvextend -l +<size>%FREE <LV>` ... small l!, use \<size> available space for it, e.g. ``+100%FREE`` --\> use 100% of remaining space of VG   
@@ -2197,7 +2200,8 @@ unmount LV first! Don't forget ``/etc/fstab``
    
 `lvremove <LV>` ... remove LV   
 --\> LV path or LV name 
-> [!WARNING] LV name not unique! (only in VG), VG/LV or mapper-path possible too   
+> [!WARNING] 
+> LV name not unique! (only in VG), VG/LV or mapper-path possible too   
    
 `vgremove <VG>` ... remove VG   
    
@@ -2289,7 +2293,7 @@ pods --\> allowing multiple containers to be managed as a group
 this guide handles Podman in detail, Docker has the same syntax (instead of podman use docker)   
 --\> [quickref.me](https://quickref.me/docker)   
    
-> [!NOTE] Information:
+> [!NOTE]
 > On Red Hat machines, Podman is pre-installed and cannot used parallel with docker   
    
 General commands and documentation   
@@ -2311,7 +2315,7 @@ General commands and documentation
 `pull <imagename>` ... download image to local image storage; "run" pull automatically missing images (first match wins)   
 `rmi <image>` ... remove image from local image storage   
    
-> [!NOTE] Information:
+> [!NOTE]
 > ubi10 image from RH provides an "Universal Base Image" for containers (current version 10); good    starting point
    
 ### Login and more images   
@@ -2399,7 +2403,7 @@ Containerfile / Dockerfile (without suffix)
 `run -p <port1>:<port2>` ... publish port, forwarding port to container; port1 --\> port, which should be    reachable (e.g. 8082, 87465); port2 --\> port, which is actual reachable from container (e.g. 80, 8080)   
 `-P` ... publish all ports   
    
-> [!NOTE] Information:
+> [!NOTE]
 > Podman (and other unprevileged services) are not allowed to use port 1024 and below   
    
 ### Environment Variables   
@@ -2411,7 +2415,7 @@ Containerfile / Dockerfile (without suffix)
 `exec <container> env` ... print every environment variable   
    
 Remember: `inspect <container> | grep -A<number> Env` ... show environment variables   
-> [!NOTE] Information:
+> [!NOTE]
 > EVERY var in plaintext   
    
 `secret create <var> <value>` ... give container a secret; value can be a file, where many vars are stored (each line one)   
@@ -2512,10 +2516,10 @@ Problem: Podman start only when user is logged in
    
 --\> [Red Hat Docs](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html/deploying_web_servers_and_reverse_proxies/setting-apache-http-server_deploying-web-servers-and-reverse-proxies)
    
-> [!NOTE] Information:
+> [!NOTE]
 > directories can be different in other distributions, tested for RHEL 10 
   
-> [!NOTE] Information:
+> [!NOTE]
 > Made with Apache 2   
    
 1. Install and start httpd   
@@ -2523,10 +2527,10 @@ Problem: Podman start only when user is logged in
 2. open port in firewall, e.g. ``firewall-cmd --permanent --add-port=80/tcp`` ; ``firewall-cmd --reload``   
    
 3. adding files to a dir (default ``/var/www/html``)   
-> [!NOTE] Information:
+> [!NOTE]
 > files (and dirs above!) must readable by the user, where http runs; Apache runs usually as user apache   
 
-> [!NOTE] Information:
+> [!NOTE]
 > SELinux context must be "``httpd_sys_content_t``", default in ``/var/www``   
    
 4. restart httpd.service   
@@ -2612,9 +2616,11 @@ runcmd:
   - touch helloworld.txt   
 ```   
    
-> [!WARNING]: don't forget to set password!   
+> [!WARNING]
+> don't forget to set password!   
 
-> [!WARNING]: first comment very important!   
+> [!WARNING]
+> first comment very important!   
    
 ## Red Hat specific   
    
