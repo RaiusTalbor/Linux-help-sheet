@@ -1,93 +1,210 @@
 # LINUX   
 ---   
    
-# Table of content--\>   
-   
-## Work with bash   
-   
-Installation     
-Basics (What to do with commands, good to know)     
-More Rights     
-Find help - Manual Pages (man, info, docs, tldr, gnome-help)     
-Alias - Redefining and Renaming Commands     
-Reboot tut gut     
-Remote Control (SSH, transfering files)     
-Directory of Output or Input     
-Navigating through Directory     
-Managing Directories     
-Find Files and Directories     
-Special Linux Directories     
-Reading a file     
-Comparing files     
-Patching files     
-Links to files     
-Editors (Nano, VIM, Emacs)     
-Creating executable files (variables, functions, parameters, if, case, loops, interaction)     
-   
-## Configure the system   
-   
-Package Manager APT / DPKG     
-Package Manager RPM / DNF     
-Package Manager Flatpak     
-Creating Debian-Packages     
-Managing Processes     
-TuneD     
-Booting the system and GRUB     
-Templating Images (bootc)     
-Swap     
-Logging (Journalctl, ausearch, logger)     
-   
-## For more efficiency   
-   
-Automated Jobs (cron, At, sleep, Systemd-Units)     
-Synchronize Directories     
-Compressing (gzip, bzip2, xz, zip, tar)     
-   
-## Administration   
-   
-Users (Managing Users, group users)     
-Permissions (permissions, ACL, sudoers)     
-Network settings (Iptables, Nftables, Interfaces, NetworkManager - nmcli, Network Name Spaces, Ports, DNS, Ping,    LLDP)  
-Firewall (firewalld)     
-Remote Control (SSH, transfering files)     
-Administration settings (Hostname, Change time, Time convertion, NTP server)     
-Managing Storage (Basics, Mounting, file systems, Creating partitions, NFS)     
-   
-## Advanced Section   
-   
-Logical Volume Manager (LVM)     
-SELinux     
-Containerisation (Podman / Docker)     
-   
-## Additional Topics   
-   
-Curl     
-Git     
-HTTP-Server     
-Cloud-Init     
-Red Hat specific (Registration, Command Line Assistant)      
-   
+# Table of content: 
+
+- [LINUX](#linux)
+- [Table of content:](#table-of-content)
+- [Work with bash](#work-with-bash)
+  - [Installation](#installation)
+  - [Basics](#basics)
+    - [What to do with commands](#what-to-do-with-commands)
+    - [Good to know](#good-to-know)
+  - [More Rights](#more-rights)
+  - [Find help - Manual Pages](#find-help---manual-pages)
+    - [man](#man)
+    - [info](#info)
+    - [docs](#docs)
+    - [tldr](#tldr)
+    - [gnome-help](#gnome-help)
+  - [Alias - Redefining and Renaming Commands](#alias---redefining-and-renaming-commands)
+  - [Reboot tut gut](#reboot-tut-gut)
+  - [Directory of Output or Input](#directory-of-output-or-input)
+  - [Navigating through Directory](#navigating-through-directory)
+  - [Managing Directories](#managing-directories)
+  - [Find Files and Directories](#find-files-and-directories)
+  - [Special Linux Directories](#special-linux-directories)
+  - [Reading a file](#reading-a-file)
+  - [Comparing files](#comparing-files)
+  - [Patching files](#patching-files)
+  - [Links to files](#links-to-files)
+  - [Editors](#editors)
+    - [Nano](#nano)
+    - [VIM](#vim)
+      - [Modes:](#modes)
+      - [Commands:](#commands)
+      - [How to use:](#how-to-use)
+    - [emacs](#emacs)
+  - [Creating executable files](#creating-executable-files)
+      - [Create file first (best practice: .sh)](#create-file-first-best-practice-sh)
+      - [Variables](#variables)
+      - [parameters](#parameters)
+      - [if-statement](#if-statement)
+      - [case](#case)
+      - [loops](#loops)
+      - [interaction](#interaction)
+- [Configure the system](#configure-the-system)
+  - [Package Manager APT / DPKG](#package-manager-apt--dpkg)
+  - [Package Manager RPM / DNF](#package-manager-rpm--dnf)
+    - [Useful](#useful)
+    - [Install packages](#install-packages)
+    - [Remove packages](#remove-packages)
+    - [Search and find packages](#search-and-find-packages)
+    - [Information about packages](#information-about-packages)
+    - [Verification](#verification)
+    - [Updates](#updates)
+    - [Repositories](#repositories)
+    - [Other repositories](#other-repositories)
+    - [Special](#special)
+    - [Red Hat Errata](#red-hat-errata)
+  - [Package Manager Flatpak](#package-manager-flatpak)
+    - [Basics](#basics-1)
+    - [Installation](#installation-1)
+    - [Repositories](#repositories-1)
+  - [Create Debian-Packages](#create-debian-packages)
+  - [Managing Processes](#managing-processes)
+  - [Background Jobs](#background-jobs)
+  - [TuneD](#tuned)
+    - [Profiles](#profiles)
+    - [Own Profiles](#own-profiles)
+  - [Booting the system and GRUB](#booting-the-system-and-grub)
+    - [Configurations](#configurations)
+    - [Targets](#targets)
+    - [Reset Root-Password without permissions](#reset-root-password-without-permissions)
+  - [Templating Images](#templating-images)
+    - [Bootc](#bootc)
+  - [Swap](#swap)
+  - [Logging (Journalctl, ausearch)](#logging-journalctl-ausearch)
+    - [journalctl](#journalctl)
+    - [ausearch](#ausearch)
+    - [logger](#logger)
+- [For more efficiency](#for-more-efficiency)
+  - [Automated Jobs](#automated-jobs)
+    - [Cron](#cron)
+    - [At](#at)
+    - [Sleep](#sleep)
+  - [Systemd-Units](#systemd-units)
+  - [Synchronize Directories](#synchronize-directories)
+  - [Compressing](#compressing)
+    - [gzip](#gzip)
+    - [bzip2](#bzip2)
+    - [xz](#xz)
+    - [zip](#zip)
+    - [tar](#tar)
+- [Administration](#administration)
+  - [Users](#users)
+  - [Managing Users](#managing-users)
+  - [Group Users](#group-users)
+  - [Permissions](#permissions)
+    - [Finding Permission](#finding-permission)
+    - [Access Control Lists (ACL)](#access-control-lists-acl)
+    - [sudo](#sudo)
+  - [Network settings](#network-settings)
+    - [iptables](#iptables)
+    - [nftables](#nftables)
+    - [Interfaces](#interfaces)
+    - [NetworkManager](#networkmanager)
+    - [DNS](#dns)
+    - [Network Name Spaces](#network-name-spaces)
+    - [Ports](#ports)
+    - [Ping](#ping)
+    - [LLDP (lldpd)](#lldp-lldpd)
+  - [Firewall (Firewalld)](#firewall-firewalld)
+    - [Concept](#concept)
+    - [General](#general)
+    - [Show Information](#show-information)
+    - [Managing](#managing)
+    - [Rich Language](#rich-language)
+    - [Port forwarding](#port-forwarding)
+  - [Remote Control (SSH, transfering files)](#remote-control-ssh-transfering-files)
+    - [Connection - The Basics](#connection---the-basics)
+    - [Configure SSH-keys](#configure-ssh-keys)
+    - [Tips](#tips)
+    - [SCP](#scp)
+    - [SFTP](#sftp)
+  - [Administration settings](#administration-settings)
+    - [Change Hostname](#change-hostname)
+    - [Change time](#change-time)
+    - [Time Convertion](#time-convertion)
+    - [NTP server](#ntp-server)
+  - [Managing Storage](#managing-storage)
+    - [Basics](#basics-2)
+    - [Mounting](#mounting)
+    - [fstab](#fstab)
+    - [Directory Information (Mounting)](#directory-information-mounting)
+    - [autofs](#autofs)
+    - [File Systems](#file-systems)
+    - [Creating partitions](#creating-partitions)
+    - [Network File Share (NFS)](#network-file-share-nfs)
+- [Advanced Section](#advanced-section)
+  - [Logical Volume Group (LVM)](#logical-volume-group-lvm)
+    - [Show Informations](#show-informations)
+    - [Creation](#creation)
+    - [Extending Storage](#extending-storage)
+    - [Shrink Storage](#shrink-storage)
+    - [Removing a device](#removing-a-device)
+    - [Removing / Deleting](#removing--deleting)
+  - [SELinux](#selinux)
+    - [Contexts](#contexts)
+    - [Booleans](#booleans)
+    - [Ports](#ports-1)
+  - [Containerisation (Podman / Docker)](#containerisation-podman--docker)
+    - [Concept](#concept-1)
+    - [Docker](#docker)
+    - [Images](#images)
+    - [Login and more images](#login-and-more-images)
+    - [Own Images](#own-images)
+    - [Show information](#show-information-1)
+    - [Create containers](#create-containers)
+    - [Managing containers](#managing-containers)
+    - [Ports](#ports-2)
+    - [Environment Variables](#environment-variables)
+    - [Quadlets / Automation with Systemd](#quadlets--automation-with-systemd)
+    - [More Automation](#more-automation)
+- [Additional Topics](#additional-topics)
+  - [Curl](#curl)
+  - [Git](#git)
+    - [Configuration](#configuration)
+    - [Create Repository](#create-repository)
+    - [Commit](#commit)
+    - [Branches](#branches)
+    - [Merging](#merging)
+  - [HTTP-Server](#http-server)
+    - [Simple Setup](#simple-setup)
+    - [Configuration](#configuration-1)
+    - [Security configuration](#security-configuration)
+    - [SSL-Certificat and Certbot](#ssl-certificat-and-certbot)
+  - [Cloud-Init](#cloud-init)
+  - [Red Hat specific](#red-hat-specific)
+    - [Registration](#registration)
+    - [Vulnerability Management](#vulnerability-management)
+    - [Red Hat Cockpit](#red-hat-cockpit)
+    - [Command Line Assistant](#command-line-assistant)
+ 
 --- 
----    
+---  
+
+# Work with bash
    
-# Installation   
+## Installation   
    
-Choosing right distribution: distrowatch.com , https://distrochooser.de/de   
+Choosing right distribution: [distrowatch.com](www.distrowatch.com) , [distrochooser.de](https://distrochooser.de/de)   
 e.g. Ubuntu, Debian, Mint, Fedora, Red Hat Enterprise Linux (RHEL), Arch, openSUSE, NixOS, Kali Linux, ...   
    
 Most have Live-Versions: Testing out without installing   
-https://documentation.ubuntu.com/desktop/en/latest/tutorial/try-ubuntu-desktop/   
+[Ubuntu Documentation](https://documentation.ubuntu.com/desktop/en/latest/tutorial/try-ubuntu-desktop/)   
    
 --\> flash USB with ISO --\> Boot from USB --\> Test Distro --\> Remove or Installing from Live Version   
 (Dual Boot with Windows possible)   
    
-Information: If you have VM, Raspberry, ... and you want to get access from remote --\> use SSH   
+> [!NOTE] Information:
+> If you have VM, Raspberry, ... and you want to get access from remote --> use SSH   
 --\> `ssh <username>@<ip>`   
 --\> for more information: Section Remote Control   
    
-# Basics   
+## Basics   
    
-## What to do with commands   
+### What to do with commands   
    
 ```echo``` ... print text to console   
    
@@ -107,7 +224,7 @@ Information: If you have VM, Raspberry, ... and you want to get access from remo
    
 ``^<word1>^<word2>`` ... run previous command, but replace word1 wird word2   
    
-## Good to know   
+### Good to know   
    
 dmesg --\> show kernel messages   
    
@@ -122,7 +239,7 @@ Hidden files starts with an ``.``
    
 ``exit`` ... ending a session (e.g. ssh, su)   
    
-# More Rights   
+## More Rights   
    
 ``su -`` ... substitute user ("everything"), login as root   
 ``su`` ... same   
@@ -130,11 +247,11 @@ Hidden files starts with an ``.``
 ``sudo <command>`` ... superuser do, execute as root, but its audited (best practise)   
 ``sudo -i`` ... creats subshell, every following command is executed as root   
    
---\> more information: section permissions   
+--\> more information: [Permissions](#permissions)   
    
-# Find help - Manual Pages   
+## Find help - Manual Pages   
    
-## man   
+### man   
    
 divided in topics   
    
@@ -164,38 +281,41 @@ sections:
 ``/`` ... search in man page   
 ``Enter`` ... jump to next finding   
    
-## info   
+### info   
    
 find information through manuals   
    
 ``info <package>``   
 ``-a`` ... use all mathing manuals   
    
-Information: more options with emacs   
+> [!NOTE] Information:
+> more options with emacs   
    
-## docs   
+### docs   
    
 find huge documentation: ``/usr/share/doc ``  
    
-## tldr   
+### tldr   
    
 not pre-installed (--\> Package Management)   
    
 ``tldr <package>`` ... show discription and most common commands/use cases   
    
-## gnome-help   
+### gnome-help   
    
 ``yelp``   
    
-# Alias - Redefining and Renaming Commands   
+## Alias - Redefining and Renaming Commands   
    
 ``alias <name>=<cmd>`` ... redefine new command   
 ``unalias`` ... undefine this command   
 ``alias`` ... show aliases   
    
-Information: To make the alias persistent, just place it in your ``$HOME/.bashrc file``.   
+> [!NOTE] Information:
+> 
+> To make the alias persistent, just place it in your ``$HOME/.bashrc file``.   
    
-# Reboot tut gut   
+## Reboot tut gut   
    
 ``reboot``   
 ``poweroff``   
@@ -205,7 +325,7 @@ Information: To make the alias persistent, just place it in your ``$HOME/.bashrc
 ``shutdown +<minutes>`` ... shutdown in <minutes>   
 ``shutdown now ``  
    
-# Directory of Output or Input   
+## Directory of Output or Input   
    
 ``|`` ... Output is input of another   
    
@@ -223,7 +343,7 @@ A special shorthand notation can send anything written to file descriptor 2 (std
    
 ``do_something 2> error-file`` ... 2 because of error-code layers   
    
-# Navigating through Directory   
+## Navigating through Directory   
    
 ``which`` ... shows path of an executable file   
 ``wheris`` ... shows path, is more powerful   
@@ -251,7 +371,7 @@ A special shorthand notation can send anything written to file descriptor 2 (std
    
 ``lsblk`` ... show partitioning and drives   
    
-# Managing Directories   
+## Managing Directories   
    
 ``touch`` ... is used to set the access, change, and edit times of files, as well as to create empty files.   
    
@@ -270,7 +390,7 @@ A special shorthand notation can send anything written to file descriptor 2 (std
    
 ``du -sh`` ... estimate file space usage, summerized human readable   
    
-# Find Files and Directories   
+## Find Files and Directories   
    
 ``locate`` ... find files   
 --\> probably "``update updatedb``" after change for refreshing the db   
@@ -293,7 +413,7 @@ A special shorthand notation can send anything written to file descriptor 2 (std
    
 to end the command with either '``;``' (including the single-quotes) or ``\;``   
    
-# Special Linux Directories   
+## Special Linux Directories   
    
 `/` ... root-dir   
    
@@ -316,9 +436,10 @@ to end the command with either '``;``' (including the single-quotes) or ``\;``
 `/usr` ... Multi-user applications, utilities and data   
 `/run` ... for programms, when they have to temporarily store important information; regenerated after every reboot   
    
-Information: mounting other devices, ... --\> Managing Storage   
+> [!NOTE] Information:
+> mounting other devices, ... --\> Managing Storage   
    
-# Reading a file   
+## Reading a file   
    
 `*` ... everything   
 `?` ... matches any character   
@@ -341,7 +462,7 @@ Information: mounting other devices, ... --\> Managing Storage
 ``-n`` last n lines     
 `less` ... scrollable   
    
-# Comparing files   
+## Comparing files   
    
 `diff <option> <files>` ... compare file line by line   
 `-c` ... Provides a listing of differences that include three lines of context before and after the lines differing in content   
@@ -354,7 +475,7 @@ Information: mounting other devices, ... --\> Managing Storage
 `cmp` ... for binairies   
 `diffuse, vimdiff, and meld` ... graphical   
    
-# Patching files   
+## Patching files   
    
 ``diff -original newfile > patchfile``  
 ``patch -p1 < patchfile``   
@@ -362,30 +483,30 @@ Information: mounting other devices, ... --\> Managing Storage
    
 `file <name>` ... tests file-type   
    
-# Links to files   
+## Links to files   
    
 `ln <file1> <file2>` ... suppose that file1 already exists. "copy" of file   
    
 `ln -s <file1> <file3>` ... softlink: pointer   
    
-# Editors   
+## Editors   
    
-## Nano   
+### Nano   
    
 ``nano <file/filedirectory>``   
    
-## VIM   
+### VIM   
    
 ``vim <file/filedirectory> ``  
 `vi -r myfile` ... Start and edit myfile in recovery mode from a system crash   
    
-### Modes:   
+#### Modes:   
 - Command (Default)   
 - Insert (typing i; for writing)   
 - Line (Type --\> to Line editing commands)   
 - `vimtutor` ... tutorial   
    
-### Commands:   
+#### Commands:   
 `:r <file2>` ... Read in file2 and insert at current position   
 `:w` ... Write to the file   
 `:w <file>` ... Write out to myfile   
@@ -394,7 +515,7 @@ Information: mounting other devices, ... --\> Managing Storage
 `:q` ... Quit   
 `:q!` ... Quit even though modifications have not been saved   
    
-### How to use:   
+#### How to use:   
 `arrow keys` ... To move up, down, left and right   
 `j or <ret>` ... To move one line down   
 `k` ... To move one line up   
@@ -441,7 +562,7 @@ In Command-mode:
 `<number>i<word>` ... Write <word> <number>-times   
 `f/F<word> find word (number before: third/fourth/`...)   
    
-## emacs   
+### emacs   
    
 `emacs myfile` ... Start emacs and edit myfile   
 `CTRL-x i` ... Insert prompted for file at current position   
@@ -478,9 +599,9 @@ In Command-mode:
    
 ``Ctrl-H`` and then ``t`` Tutorial   
    
-# Creating executable files   
+## Creating executable files   
    
-### Create file first (best practice: .sh)   
+#### Create file first (best practice: .sh)   
    
 write   
 `#!/bin/bash` ... on first line (link to executable commands in system)   
@@ -490,15 +611,15 @@ and then make it executable:
    
 ``#comment``   
    
-### Variables   
+#### Variables   
 ```
 var='Hello World'   
-anothervar=\$var                 #! no Spaces between =   
-varb=\$var' connect'             #--\> varb='Hello World connect'     
+anothervar=$var                 #! no Spaces between =   
+varb=$var' connect'             #--\> varb='Hello World connect'     
 ```
 
 ```
-varcommand=\$(command)           #output saved in variable   
+varcommand=$(command)           #output saved in variable   
 ```
 
 ```
@@ -509,7 +630,7 @@ echo "hi"
 fkt  
 ``` 
    
-### parameters   
+#### parameters   
    
 `\$1 \$2 \$3 [...]` ... call parameters   
    
@@ -523,7 +644,7 @@ fkt
    
 `echo \${args[0]} \${args[1]} \${args[2]}` ... call values in array   
    
-### if-statement   
+#### if-statement   
    
 --\> see more on man test   
    
@@ -557,7 +678,7 @@ echo "Hi"
 fi                              #to finish the if-statement   
 ```
 
-### case   
+#### case   
 
 ``` 
 case \$ANSWER in   
@@ -578,7 +699,7 @@ case \$ANSWER in
 esac                            #to finish the case   
 ```
 
-### loops   
+#### loops   
 
 For-Loop:
 ``` 
@@ -603,7 +724,7 @@ echo "Ergebnis: $ergebnis"
 done   
 ```
 
-### interaction   
+#### interaction   
 
 ```   
 read -p "Please write two integers: " x y   
@@ -611,7 +732,9 @@ ergebnis=$(( x * y ))
 echo ergebnis   
 ```
 
-# Package Manager APT / DPKG   
+# Configure the system
+
+## Package Manager APT / DPKG   
    
 for Debian, Ubuntu, Mint, ...   
    
@@ -644,18 +767,18 @@ for Debian, Ubuntu, Mint, ...
    
 Apt and Apt-get not really different   
    
-# Package Manager RPM / DNF   
+## Package Manager RPM / DNF   
    
 for Red Hat Enterprise Linux, Fedora, CentOS, AlmaLinux, openSUSE ...   
    
-## Useful   
+### Useful   
    
 `dnf history` ... show changes/last commands   
 `dnf -y history rollback <ID-number>` ... change back to state, after ID \<number>   
    
 ``dnf needs-restating -r ``  
    
-## Install packages   
+### Install packages   
    
 `dnf install <package>` ... with dependencies, also already donloaded   
 ``dnf -y install <package>``   
@@ -664,13 +787,13 @@ for Red Hat Enterprise Linux, Fedora, CentOS, AlmaLinux, openSUSE ...
    
 `rpm -i <package>.rpm` ... without dependencies   
    
-## Remove packages   
+### Remove packages   
    
 `dnf remove <package>` ... with dependencies   
 ``dnf -y remove <package>``   
 `rpm -e <package.rpm>` ... without dependencies   
    
-## Search and find packages   
+### Search and find packages   
    
 `dnf list` ... list all installed packages   
 `rpm -qa` ... same   
@@ -682,13 +805,13 @@ for Red Hat Enterprise Linux, Fedora, CentOS, AlmaLinux, openSUSE ...
 `rpm -qf <file>` ... What package is file part of?   
 `rpm -ql <packages>` ... list files which from this package   
    
-## Information about packages   
+### Information about packages   
    
 `rpm -qil <package>` ... information about package   
 `rpm -q --scripts <package>` ... shows installation script   
 `rpm -q --changelog <package>` ... shows changelog   
    
-## Verification   
+### Verification   
    
 `rpm -V <package>` ... (verify) check package against expected files; attributes:   
 `-S` ... file Size differs   
@@ -701,7 +824,7 @@ for Red Hat Enterprise Linux, Fedora, CentOS, AlmaLinux, openSUSE ...
 `-T` ... mTime differs   
 `-P` ... caPabilities differ   
    
-## Updates   
+### Updates   
    
 `dnf list updates` ... show updates   
 `dnf updateinfo list` ... show update information and errata   
@@ -711,7 +834,7 @@ for Red Hat Enterprise Linux, Fedora, CentOS, AlmaLinux, openSUSE ...
 `dnf update --security` ... only security fixes   
 `dnf update --sec-severity=Important --sec-severity=Critical` ... highest priority   
    
-## Repositories   
+### Repositories   
    
 `dnf repolist` ... show enabled repositories   
 `-v` ... show more information   
@@ -719,9 +842,10 @@ for Red Hat Enterprise Linux, Fedora, CentOS, AlmaLinux, openSUSE ...
 `--enabled <repo>` ... enable repository (there are 100000 other ways to enable repos, don't be confused)   
 `--disable <repo>` ... disable repository   
    
-Information: highest version wins when more than one package with same name or lowest priority (see next subsection)   
+> [!NOTE] Information:
+> highest version wins when more than one package with same name or lowest priority (see next subsection)   
    
-## Other repositories   
+### Other repositories   
    
 `dnf config-manager` ... general command   
 `--add-repo <file or url>` ... add and enable repository   
@@ -750,35 +874,36 @@ gpkey=<path, where key is located>
    
 4. enable repo   
    
-Information: take care about the "``/``" in baseurl, e.g. ``=file:///mnt/iso/repo``   
+> [!NOTE] Information:
+> take care about the "``/``" in baseurl, e.g. ``=file:///mnt/iso/repo``   
    
-## Special   
+### Special   
    
 `dnf download <package, url or file>` ... download a package into current dir   
 `--downloaddir` ... download a package into given dir   
 `--resolve` ... check already installed dependencies and download not installed too   
 `--alldeps` ... download all dependencies, regardless of already existing packages   
    
-## Red Hat Errata   
+### Red Hat Errata   
    
 Red Hat Bug Advisory (RHBA)   
 Red Hat Enhancement Advisory (RHEA)   
 Red Hat Security Advisory (RHSA)   
    
-# Package Manager Flatpak   
+## Package Manager Flatpak   
    
 isolated packages, independent from host   
    
 `flatpak` ... general command   
    
-## Basics   
+### Basics   
    
 `list` ... list all packages   
 `repair` ... repair broken packages   
 `history` ... show history of Flatpak actions   
 `search <text>` ... search for packages   
    
-## Installation   
+### Installation   
    
 `install <remote> <package, location, url>` ... install a package, remote ... reppository, e.g. "flathub", optional   
 `-u / --user` ... install it as a per-user installation   
@@ -788,7 +913,7 @@ isolated packages, independent from host
    
 `run <package>` ... runs a Flatpak package in a sandbox environment   
    
-## Repositories   
+### Repositories   
    
 `repo <location, url, file>` ... show information about repo   
 `remotes` ... list known remote repositories   
@@ -797,7 +922,7 @@ isolated packages, independent from host
 `remote-add <name> <location, url, file>` ... add remote repository   
 `remote-delete <name>` ...delete a remote repository   
    
-# Create Debian-Packages   
+## Create Debian-Packages   
    
 1. Create directory somewhere e.g. ``helloworld``   
    
@@ -808,7 +933,7 @@ isolated packages, independent from host
 ``DEBIAN``   
    
 3. copy sh/programm in ``helloworld/usr/bin``   
-!Attention: remove .sh from your executable, otherwise you have to call your programm later as "helloworld.sh" and    not "helloworld"
+> [!TIP] remove .sh from your executable, otherwise you have to call your programm later as "helloworld.sh" and    not "helloworld"
    
 4. Create file "control" under "``helloworld/DEBIAN/``":   
 ```
@@ -837,7 +962,7 @@ Description: print ou hello world
 7. Execute it: ``helloworld``   
 --\> if you forgot to remove the .sh, you can execute it as ``helloworld.sh``   
    
-# Managing Processes   
+## Managing Processes   
    
 `systemctl start|stop|restart <service>` ... Starting, stopping, restarting a service   
    
@@ -869,7 +994,7 @@ Description: print ou hello world
    
 load average: w, top, uptime   
    
-# Background Jobs   
+## Background Jobs   
    
 `<command> &` ... e.g. updatedb &; put command in background   
    
@@ -881,7 +1006,7 @@ load average: w, top, uptime
    
 `jobs / jobs -l` ...shows background jobs   
    
-# TuneD   
+## TuneD   
    
 --\> [Redhat Docs](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/8/html/monitoring_and_managing_system_status_and_performance/getting-started-with-tuned_monitoring-and-managing-system-status-and-performance)
    
@@ -892,7 +1017,7 @@ configures system setting dynamically dependig on usage
 `-d` ... start as daemon (background)   
 `-l <file>` ... log, when no log file specified: ``/var/log/tuned/tuned.log``   
    
-## Profiles   
+### Profiles   
    
 `tuned-adm` ... general command   
    
@@ -910,14 +1035,14 @@ configures system setting dynamically dependig on usage
    
 `off` ... unload tunings/profiles   
    
-## Own Profiles   
+### Own Profiles   
    
 can create own profiles (or copy and change existing ones) --\> ``man tuned-adm``    
 predefined: ``/usr/lib/tuned/profiles/`` ; from user: ``/etc/tuned/profiles/``   
    
-# Booting the system and GRUB   
+## Booting the system and GRUB   
    
-## Configurations   
+### Configurations   
    
 after initializing the hardware, GRUB2 will boot, GRUB2 starts the OS   
 --\> menu, where you can choose different OS or some secure-boot options   
@@ -937,7 +1062,7 @@ after initializing the hardware, GRUB2 will boot, GRUB2 starts the OS
 `--update-kernel=<kernel-path> --args="<arg>"` ... add kernel argument   
 --\> kernel-path can be ALL --\> all kernels   
    
-## Targets   
+### Targets   
    
 `target` ... group of units; desired state of system   
 Importent targets: ``graphical.target`` (GUI + Console), ``multi-user.target`` (Console), ``rescue.target`` (minimum)   
@@ -952,7 +1077,7 @@ to start in a target while booting:
 2. line with "``linux``" --\> append "``systemd=<target>``"   
 3. ``Ctl+x``; system is booting   
    
-## Reset Root-Password without permissions   
+### Reset Root-Password without permissions   
    
 requirments: GRUB not hidden, no encrypted disk, no GRUB-password, physical access   
 sometimes: Secure Boot-Safety disable, unlocked firmware   
@@ -978,9 +1103,9 @@ for Debian/Ubuntu/Mint (not tested!)
 5. `sync` ... synchronizes changes, otherwise, the new password won't be set  
 6. `exec /sbin/init` ... starts the OS   
    
-# Templating Images   
+## Templating Images   
    
-## Bootc   
+### Bootc   
    
 Configuration file for describing OS   
 --\> switch OS with apps, configurations, settings, ...   
@@ -992,7 +1117,7 @@ Like a containerized sys / template of sys, you can exchange it with newer versi
 `Bootc switch <dir>` ... use this new version of container/OS/sys after reboot   
 --\> used [quay.io](quay.io) in tutorial for dir   
    
-# Swap   
+## Swap   
    
 extending RAM on normal storage devices   
    
@@ -1005,9 +1130,9 @@ extending RAM on normal storage devices
 4. write in fstab   
 `UUID=<uid> none  swap  defaults  0 0`   
    
-# Logging (Journalctl, ausearch)   
+## Logging (Journalctl, ausearch)   
    
-## journalctl   
+### journalctl   
    
 `journalctl` ... show logs, easier to read   
 `-r` ... reverse order   
@@ -1024,7 +1149,7 @@ extending RAM on normal storage devices
 `journalctl | grep <word>` ... filtering   
 `journalctl | tail` ... last entries   
    
-## ausearch   
+### ausearch   
    
 `ausearch` ... show logs, raw file, more detailed   
 `-ts <time>` ... search for events before given time (date - time), words also possible: now, recent, this-hour, this-week, today, yesterday ...   
@@ -1032,17 +1157,19 @@ extending RAM on normal storage devices
 `-m <message-type>` ... search for specific message types (also comma separated list possible); many types, shown when left empty, avc for selinux denials, selinux_err, user_selinux_err   
 `-i` ... interpret numeric values to text, e.g. UID to Name   
    
-## logger   
+### logger   
    
 `logger <message>` ... write \<message> in log   
 `-i` ... log PID with each line   
 `-n <remote site>` ... write to remote site and not local   
 `-p <priority>` ... specify priority as number or as facility.level (man logger)   
 `-t <tag>` ... mark every line with specified tag   
+
+# For more efficiency
+
+## Automated Jobs   
    
-# Automated Jobs   
-   
-## Cron   
+### Cron   
    
 1. -- Preparing (Example)   
    
@@ -1097,7 +1224,7 @@ e.g. the following line in crontab will execute the program /bin/prog.sh every s
    
 `crontab -e` ... write crontask direct into crontable   
    
-## At   
+### At   
    
 at starts execution at a specific designated later time   
    
@@ -1138,7 +1265,7 @@ CTRL-D
 atq   
 ```
 
-## Sleep   
+### Sleep   
    
 `sleep NUMBER[SUFFIX]`...   
    
@@ -1150,7 +1277,7 @@ Suffix:
    
 sleep delays execution for a specific period, while at starts execution at a specific designated later time   
    
-# Systemd-Units   
+## Systemd-Units   
    
 to manage it like a normal process   
 see more here: [Devops.aibit.im](https://devops.aibit.im/de/article/how-to-create-manage-systemd-timer-units)   
@@ -1200,7 +1327,7 @@ Other options for ``[Timer]``
    
 5. Start timer unit: ``systemctl start <Timer-unit>``   
    
-# Synchronize Directories   
+## Synchronize Directories   
    
 ``rsync <source path> <destination path>``   
    
@@ -1220,21 +1347,21 @@ Other options for ``[Timer]``
    
 e.g. ``rsync --progress -avrxH --delete sourcedir destdir``   
    
-# Compressing   
+## Compressing   
    
-## gzip   
+### gzip   
    
 `gzip *`	... Compresses all files in the current directory; each file is compressed and renamed with a .gz extension   
 `gzip -r <project>`	... Compresses all files in the \<project> directory, along with all files in all of the    directories under \<project>   
 `gunzip <file>` ...	De-compresses \<file> found in the file ``<file>.gz``. Under the hood, the gunzip command is actually the same as ``gzip –d``
    
-## bzip2   
+### bzip2   
    
 bzip2 probably no longer in use   
 `bzip2 *`	... Compresses all of the files in the current directory and replaces each file with a file renamed with a .bz2 extension   
 `bunzip2 *.bz2`	... Decompresses all of the files with an extension of .bz2 in the current directory. Under the    hood, bunzip2 is the same as calling ``bzip2 -d``
    
-## xz   
+### xz   
    
 `xz *`	... Compresses all of the files in the current directory and replaces each file with one with a .xz extension   
 `xz <file>`	... Compresses \<file> into \<file>.xz using the default compression level (-6), and removes    \<file> if compression succeeds  
@@ -1242,13 +1369,13 @@ bzip2 probably no longer in use
 `xz -dcf <file1>.txt <file2>.txt.xz > <file3>.txt`	... Decompresses a mix of compressed and uncompressed files to standard output, using a single command  
 `xz -d *.xz` ...	Decompresses the files compressed using xz   
    
-## zip   
+### zip   
    
 `zip <backup> *`	... Compresses all files in the current directory and places them in the ``<backup>.zip``.   
 `zip -r <backup>.zip ~`	... Archives your login directory (~) and all files and directories under it in ``<backup>.zip``.   
 `unzip <backup>.zip`	... Extracts all files in ``<backup>.zip`` and places them in the current directory.   
    
-## tar   
+### tar   
    
 ``tar -cvf /tmp/<backup>.tar <source path> ``  
 `tar xvf <dir>.tar`	... Extract all the files in \<dir>.tar into the \<dir> directory   
@@ -1257,9 +1384,12 @@ bzip2 probably no longer in use
 `tar Jcvf <dir>.tar.xz <dir>`	... Create the archive and compress with xz   
 `tar xvf <dir>.tar.gz` ... Extract all the files in \<dir>.tar.gz into the \<dir> directory   
    
-Information: You do not have to tell tar it is in gzip format   
-   
-# Users   
+> [!NOTE] Information:
+> You do not have to tell tar it is in gzip format   
+
+# Administration
+
+## Users   
    
 `whoami` ... identify current user   
 `who` ... identify current logged in users   
@@ -1272,7 +1402,7 @@ Information: You do not have to tell tar it is in gzip format
    
 --\> `exit` or `Ctl+D` ... logout   
    
-# Managing Users   
+## Managing Users   
    
 `useradd <username>` ... add user   
 `-m` ... create homedir   
@@ -1283,7 +1413,8 @@ Information: You do not have to tell tar it is in gzip format
 ``userdel <username>``   
 `-r` ... to delete home directory   
    
-Information: Every user gets User-ID. Delete a user will delete their number --\> ID can be reused (for shared systems and permissions important --\> lock user not deleted)
+> [!NOTE] Information:
+> Every user gets User-ID. Delete a user will delete their number --\> ID can be reused (for shared systems and permissions important --\> lock user not deleted)
    
 `passwd <usr>` ... changing password   
 `echo <password> | passwd --stdin <usr>` ... for scripts e.g.   
@@ -1301,7 +1432,7 @@ Information: Every user gets User-ID. Delete a user will delete their number --\
    
 `/etc/login.defs` ... configuration file, e.g. password expiry date (``PASS_MAX_DAYS``)   
    
-# Group Users   
+## Group Users   
    
 `groupadd <name>` ... new group   
 `groupmod -n <new> <old>` ... rename group   
@@ -1315,7 +1446,7 @@ see groups in ``/etc/passwd`` or ``/etc/group ``
    
 RHEL: group "``wheel``" --\> standard group who can use sudo-command   
    
-# Permissions    
+## Permissions    
    
 reprented with 9 characters:   
 r... read, w... write, x... execute, -... no permission   
@@ -1348,8 +1479,11 @@ set permissions:
 `chgrp` ... editing group for file   
 `chown <usr>:<group> <file>` ... can leave usr empty   
    
-Information: Run a executable code inside a file needs rx, because it has to read the code   
-Information: To cd in a dir, need x   
+> [!NOTE] Information:
+> Run a executable code inside a file needs rx, because it has to read the code
+  
+> [!NOTE] Information:
+> To cd in a dir, need x   
    
 Sticky Bit: only owner can delete   
 represented with t on last digit, T when "other" has no x   
@@ -1365,14 +1499,14 @@ represented with s on 6th digit, S when "group" has no x
 representation with numbers: +2 before usual permissions, e.g. "2755"   
 --\> new files get gid as owner   
    
-## Finding Permission   
+### Finding Permission   
    
 `find -perm 755` ... files with exact this permission   
 `find -perm -755` ... this or more permissions   
    
 `find -perm -755 -type f -exec chmod 600 {} \;` ... every founded file --\> change permission to 600   
    
-## Access Control Lists (ACL)   
+### Access Control Lists (ACL)   
    
 for granular permission-administration   
    
@@ -1402,16 +1536,16 @@ examples:
 `setfacl -d -m u:tom:rX dir` ... tom can access dir and all subdirs and subfiles in future generated   
 `setfacl -x g:staff file` ... removing acl entry from group staff   
    
-## sudo   
+### sudo   
    
---\> general information: section "More rights"   
+--\> general information: [More Rights](#more-rights)   
    
 `usermod -a -G <group> <usr>` ... adding to new group; to priviledge a user to use sudo, add to group ``sudo``    (RHEL, Fedora, SUSE: ``wheel``)
    
-**!!!**   
-ATTENTION: before editing sudoers-file, '``sudo -i``' --\> subshell, when locked out, then there is a way to take back the changes   
-**NEVER CHANGE SUDOERS WITHOUT VISUDO!**   
-**!!!**   
+> [!CAUTION]  
+>ATTENTION: before editing sudoers-file, '``sudo -i``' --\> subshell, when locked out, then there is a way to take back the changes   
+>**NEVER CHANGE SUDOERS WITHOUT VISUDO!**   
+   
    
 `/etc/sudoers` ... configuration file   
    
@@ -1436,15 +1570,16 @@ in file:
 --\> NAME always capital letters   
 --\> e.g. ``User_Alias     FULLTIMERS = millert, mikef, dowdy``   
 --\> e.g. ``Cmnd_Alias    DOWN = /sbin/shutdown, /sbin/reboot, /usr/sbin/pm-suspend, /usr/sbin/pm-hibernate``   
-Information: ",", "\", ":", "=" ... escaped with \   
+> [!NOTE] Information:
+> ",", "\", ":", "=" ... escaped with \   
    
 `Defaults timestamp_timeout = <minutes>` ... asks between every \<minute> for sudo-password (Default 15)   
 --\> ``0`` for immediately; ``-1`` for never again   
 --\> ``Defaults:<user>    !authticate`` ... never ask this user   
    
-# Network settings   
+## Network settings   
    
-## iptables   
+### iptables   
    
 `ip addr show` ... show information   
 `ip addr show <interface>` ... show information of specific interface   
@@ -1457,7 +1592,7 @@ Information: ",", "\", ":", "=" ... escaped with \
    
 `ip route show` ... show more   
    
-## nftables   
+### nftables   
    
 add rule in nftable "inet filter", in chain input, icmp-Protocol will be dropped   
 ``nft add rule inet filter input ip protocol icmp drop``    
@@ -1476,13 +1611,13 @@ forwarding packages to network
 ``nft add rule inet filter input ip saddr @blacklist drop``    
 ``nft add rule inet filter input tcp flags syn limit rate over 10/seconds \ add @blacklist { ip saddr } drop``    
    
-## Interfaces   
+### Interfaces   
    
 `/etc/network/interfaces` ... configure without networkmanager   
    
 `auto <interface>` ... activates interface after boot automatically   
    
-## NetworkManager   
+### NetworkManager   
    
 `Profile` ... how interface behave   
    
@@ -1510,7 +1645,7 @@ e.g. ``nmcli c modify ethernet1 -ipv6.addresses <IP> ``
 --\> ``nmtui`` ... network manager more intuitive   
 --\> ``man nmcli-examples``   
    
-## DNS   
+### DNS   
    
 define Hostnames under ``/etc/hosts``    
 --\> pay attention to the comments ``#``   
@@ -1523,7 +1658,7 @@ define Hostnames under ``/etc/hosts``
    
 `nmcli con modify <interface> +ipv4.dns <IP>` ... add DNS-Server   
    
-## Network Name Spaces   
+### Network Name Spaces   
    
 `ip netns add <name>` ... add Network Nmespace    
    
@@ -1539,7 +1674,7 @@ ip address show
 2: `veth1@if2: <BROADCAST,MULTICAST> mtu 1500`...   
 ``link/ether 96:97:d1:7c:42:f6 brd ff:ff:ff:ff:ff:ff link-netns netTwo ``  
    
-## Ports   
+### Ports   
    
 possible with netstat   
    
@@ -1553,7 +1688,7 @@ possible with netstat
 --\> port-forwarding --\> Firewall   
 --\> port set to listen --\> Firewall / SELinux   
    
-## Ping   
+### Ping   
    
 for debugging   
    
@@ -1564,7 +1699,7 @@ for debugging
 `-i <seconds>` ... wait \<seconds> between sending next package   
    
    
-## LLDP (lldpd)   
+### LLDP (lldpd)   
    
 debugging of physical network on layer 2 (and not 3)   
 has to be installed on both systems   
@@ -1573,23 +1708,23 @@ has to be installed on both systems
 `lldpctl <interface>` ... show information and neighbors of this interface   
 `lldpctl -f json` ... output to json   
    
-# Firewall (Firewalld)   
+## Firewall (Firewalld)   
    
-## Concept   
+### Concept   
    
 Firewalld works with zones, in which services and access to ports are allowed or not   
 --\> e.g. public, home, trusted, drop, ...   
 --\> every interface/IP/... is located within a zone (only one or no zone possible!)   
 --\> man firewalld for conceps   
    
-## General   
+### General   
    
 `firewall-cmd` ... general control over firewalld (``man firewall-cmd``)   
    
 `--zone <zonename>` ... all option effects only this zone, otherwise the default zone (list-options too)   
 `--permanent` ... will remember after reboot or reload   
    
-## Show Information   
+### Show Information   
    
 `--state` ... schow status of firewalld   
 ``--get-default-zone``   
@@ -1605,7 +1740,7 @@ Firewalld works with zones, in which services and access to ports are allowed or
 --\> also under ``/usr/lib/firewalld/services/``   
 --\> there some more specifications, e.g. allowed protocols and ports   
    
-## Managing   
+### Managing   
    
 Routing information: rules priority in this order Source, Interface, Default Zone/Interface   
 --\> when IP mathes source, this ruleset (no other)   
@@ -1624,7 +1759,8 @@ Routing information: rules priority in this order Source, Interface, Default Zon
 `--change-interface <interface>` ... change zone of specific interface   
 `--remove-interface <interface>` ... removes interface from zone   
 `--add-interface <interface>` ... add interface to zone   
-Information: Have to be managed by NetworkManager - otherwise, it behaves different (--\> man firewall-cmd)   
+> [!NOTE] Information:
+> Have to be managed by NetworkManager - otherwise, it behaves different (--\> ``man firewall-cmd``)   
    
 `--add-source <IP/MAC>` ... binds a specific MAC/IP to zone, IPset possible (:separated)   
 `--remove-source <IP/MAC>` ... remove specific MAC/IP from zone   
@@ -1633,7 +1769,7 @@ Information: Have to be managed by NetworkManager - otherwise, it behaves differ
    
 `--reload` ... update settings and refresh   
    
-## Rich Language   
+### Rich Language   
    
 more complex firewall settings, extends the current zone elements   
    
@@ -1675,7 +1811,7 @@ Action (only one):
 ``drop``   
 --\> every can limit, for logging; ``limit value="<value>"``; e.g. 2/m --\> 2 per minute   
    
-## Port forwarding   
+### Port forwarding   
    
 --\> rich rules for more controll   
 --\> firewall-cmd possible   
@@ -1685,9 +1821,9 @@ Action (only one):
    
 `firewall-cmd --remove-forward-port port=<port>:proto=<protocol>:toport=<port>:toaddr=<IP>` ... toport and toaddr optional   
    
-# Remote Control (SSH, transfering files)   
+## Remote Control (SSH, transfering files)   
    
-## Connection - The Basics   
+### Connection - The Basics   
    
 `ssh <user>@<connection>` ... IP or dns-name; ``ssh <ip>`` possible too   
 `exit` ... ending a session   
@@ -1698,7 +1834,7 @@ Action (only one):
    
 `/etc/ssh/ssh_config` ... configuration path --\> e.g. deactivate password authentification   
    
-## Configure SSH-keys   
+### Configure SSH-keys   
    
 Client / local site:   
 `ssh-keygen -t ed25519 -C <comment>` ... generate keys   
@@ -1714,9 +1850,10 @@ Client / local site:
 now on remote site: --\> ``ssh <IP>`` --\> Asking for passphrase now :D   
 `ls -la .ssh/<`...>authorized_keys ... keys stored here (for Linux)   
    
-## Tips   
+### Tips   
    
-Information: for \<e.g. ansible>: add a new key (not the key from user)   
+> [!NOTE] Information:
+> for \<e.g. ansible>: add a new key (not the key from user)   
 --\> Watch out, what's prompted: sometimes original and not \<e.g. ansible>-passphrase   
 --\> for \<e.g. ansible> direct connection   
    
@@ -1724,7 +1861,7 @@ Information: for \<e.g. ansible>: add a new key (not the key from user)
 --\> if you don't want to type in the passphrase every time: ssh-agent is running in the background   
 --\> no more typing the passphrase ... but not really permanent   
    
-## SCP   
+### SCP   
    
 transfering files via ssh   
    
@@ -1732,7 +1869,7 @@ transfering files via ssh
 --\> for remote sites: ``<user>@<IP/DNS-Name>:<path>`` e.g. ``ben@172.18.211.140:/home/ben/.ssh``   
 --\> source or destination can be remote   
    
-## SFTP   
+### SFTP   
    
 transfering files via ssh   
    
@@ -1759,14 +1896,14 @@ transfering files via ssh
    
 `lpwd` ... like pwd; for local site (see further sections)   
    
-# Administration settings   
+## Administration settings   
    
-## Change Hostname   
+### Change Hostname   
    
 `hostnamectl` ... show status (also: ``hostnamectl status``)   
 `hostnamectl hostname <new hostname>` ... new hostname (also with "")   
    
-## Change time   
+### Change time   
    
 `Chrony` ... time service   
    
@@ -1782,12 +1919,12 @@ transfering files via ssh
 `set-timezone <timezone>` ... set timezone   
 --\> more in man timedatectl   
    
-## Time Convertion   
+### Time Convertion   
    
 `date -d "Dec 12 2014 15:00:00" +%s` ... to epoch time   
 `date --date @1418414400` ... from epoch time   
    
-## NTP server   
+### NTP server   
    
 --\> useful for enterprise users   
    
@@ -1808,9 +1945,9 @@ transfering files via ssh
 3. `firewall-cmd --add-service ntp --permanent` ... NTP is allowed to be accessed in network   
 4. `firewall-cmd --reload` ... change take effect   
    
-# Managing Storage   
+## Managing Storage   
    
-## Basics   
+### Basics   
    
 `lsblk` ... shows devices, partitions and mountpoints (most mentioned as "device")   
 `-f` ... shows file system and UUID   
@@ -1820,11 +1957,15 @@ transfering files via ssh
 `-T` ... print type   
 `df <mountpoint>` ... shows only mountpoint   
    
-## Mounting   
+### Mounting   
    
 `mount <device, remote> <mountpoint>` ... will attach the filesystem contained in the disk partition associated    with the \<device>, e.g. ``/dev/sda5``, device node into the filesystem tree at the mount point (makes a file system in this directory)
-Information: Mountpoints typically under ``/mnt`` --\> create a dir, e.g. ``/mnt/ssd_backup`` !   
-Information: mounted device have to have file system   
+> [!NOTE] Information:
+> Mountpoints typically under ``/mnt`` --\> create a dir, e.g. ``/mnt/ssd_backup`` ! 
+   
+> [!NOTE] Information:
+> mounted device have to have file system   
+
 `-a` ... mount all --\> ``/etc/fstab``   
 `-t <type>` ... define filesystem type, e.g. for nfs   
    
@@ -1833,7 +1974,7 @@ Information: mounted device have to have file system
 `findmnt <mountpoint>` ... shows mounted device   
 `--verify` ... search for errors   
    
-## fstab   
+### fstab   
    
 Making mounting permanent   
 --\> ``man fstab`` !   
@@ -1844,7 +1985,8 @@ write it in /etc/fstab
 device identification:  
 often UUID (label possible too), often path is not stable!   
 `blkid <device>` ... device path (/dev), have to have file system (!), when no device given: every device will    shown
-Information: for LV path is stable because of mapper (--\> LVM)   
+> [!NOTE] Information:
+> for LV path is stable because of mapper (--\> LVM)   
    
 options:   
 often "defaults"   
@@ -1857,12 +1999,12 @@ fsck: check fs if there are any errors (in this order)
    
 `systemctl daemon-reload` ... when failure, systemd don't know the mountpoint   
    
-Attention: Don't test it with a reboot (could go into safety mode)!   
+> [!WARNING] Don't test it with a reboot (could go into safety mode)!   
 1. umount device   
 2. test it with ``mount -a``   
 3. reboot system, when no failure, control with df   
    
-## Directory Information (Mounting)   
+### Directory Information (Mounting)   
    
 partition sda is very often your root-sys!   
 other devices often sdb, sdc, ... ; sda2, sda3, ... numbers other partitions on device   
@@ -1874,12 +2016,13 @@ Troubleshooting, when device is not under ``/dev``:
 - Hardware issue?   
 - ``journalctl -k`` for kernel errors   
    
-## autofs   
+### autofs   
    
 Mounting on demand --> mounted, when user want to access, then umount   
 --\> good for many mounts, mountmanaging, when many servers, but not every server is permanent reachable --\> more performance while booting   
    
-Information: directories will be created by autofs   
+> [!NOTE] Information:
+> directories will be created by autofs   
    
 `/etc/auto.master.d/<name>.autofs` ... Master-Map, managing dirs, set the rules for the mounts, \<name> --\>    whatever you want
 ``<mountpoint>  <Map File>  --timeout=<seconds>``   
@@ -1893,9 +2036,10 @@ Information: directories will be created by autofs
    
 `systemctl reload autofs` ... restart service, so changes can take effect   
    
-Information: owner of files in share are "``nfs``"   
+> [!NOTE] Information:
+> owner of files in share are "``nfs``"   
    
-## File Systems   
+### File Systems   
    
 `mkfs <device>` ... create a file system on device (mountpoint), usually for hard disks; default filesystem ext2   
 `-t` ... specifies filesystem; e.g. ext2, ext4, xfs   
@@ -1919,10 +2063,11 @@ Information: owner of files in share are "``nfs``"
    
 `apfs` ... Apple Devices   
    
-Information:    
-`Ceph` ... distributed file system (Proxmox)   
-`NFS` ... Network File System   
-`SMB` ... Server Message Block   
+> [!NOTE] Information:
+>
+>`Ceph` ... distributed file system (Proxmox)   
+>`NFS` ... Network File System   
+>`SMB` ... Server Message Block   
    
 How to attach an empty storage:   
 - create a file system   
@@ -1930,7 +2075,7 @@ How to attach an empty storage:
 - mount device   
 - now usable   
    
-## Creating partitions   
+### Creating partitions   
    
 `fdisk <device>` ... interactive, device has to be free   
    
@@ -1942,7 +2087,7 @@ How to attach an empty storage:
    
 `parted rm <device> <partition number>` ... remove Partition >partition number>   
    
-## Network File Share (NFS)   
+### Network File Share (NFS)   
    
 Create NFS-Share:   
    
@@ -1979,13 +2124,15 @@ options: Comma separated
 `showmount <NFS-Server>` ... show mounts of NFS-Server   
 `-e` ... show export list   
 `-d` ... list mounted dirs of client   
-   
-# Logical Volume Group (LVM)   
+
+# Advanced Section
+
+## Logical Volume Group (LVM)   
    
 --\> "virtualisation of storage"   
 --\> extends chapter "Managing Storage"   
    
-## Show Informations   
+### Show Informations   
    
 `Physical Volume (PV)` ... physical storage, partition   
 `Volume Group (VG)` ... groups every physical volume   
@@ -2000,7 +2147,7 @@ same, but more information:
 ``vgdisplay``   
 ``lvdisplay``   
    
-## Creation   
+### Creation   
    
 `pvcreate <device>` ... initializes PV on a device, to belong to LVM; will overwrite partition!   
 Reminder: Devices (``lsblk``) under ``/dev``   
@@ -2017,10 +2164,12 @@ Technical: writes meta data on device, so device know to which VG
    
 `/dev/mapper` ... shows links from mapper   
    
-## Extending Storage   
+### Extending Storage   
    
 `lvextend -L +<size> <LV>` ... extend LV, size e.g. +300M   
---\> LV path or LV name (Attention: LV name not unique! (only in VG), VG/LV or mapper-path possible too)   
+--\> LV path or LV name (
+  > [!WARNING] LV name not unique! (only in VG), VG/LV or mapper-path possible too
+     
 `lvextend -L <size> <LV>` ... resize exactly on size   
 `lvextend -l +<size>%FREE <LV>` ... small l!, use \<size> available space for it, e.g. ``+100%FREE`` --\> use 100% of remaining space of VG   
 `-r` ... resize file system automatically --\> otherwise LV extended, but file system remains on same size!   
@@ -2031,29 +2180,30 @@ resizing file system:
    
 `vgextend <name> <device>` ... extends VG with \<device>, when VG exists; will pvcreate on device    automatically, when pvcreate was not made before   
    
-## Shrink Storage   
+### Shrink Storage   
    
 xfs cannot shrink!   
 only ext4, but have to be unmounted; fs first, then LV (can delete data permanently!)   
 `lvextend -L -<size> <LV>` ... extend LV, size e.g. -300M; LV name or LV path   
    
-## Removing a device   
+### Removing a device   
    
 `pvmove <device>` ... move data from \<device> to another PV   
 --\> then remove   
    
-## Removing / Deleting   
+### Removing / Deleting   
    
 unmount LV first! Don't forget ``/etc/fstab``   
    
 `lvremove <LV>` ... remove LV   
---\> LV path or LV name (Attention: LV name not unique! (only in VG), VG/LV or mapper-path possible too)   
+--\> LV path or LV name 
+> [!WARNING] LV name not unique! (only in VG), VG/LV or mapper-path possible too   
    
 `vgremove <VG>` ... remove VG   
    
 `pvremove <device>` ... remove LVM-disk-label from device   
    
-# SELinux   
+## SELinux   
    
 `getenforce` ... current SELinux mode   
    
@@ -2063,7 +2213,7 @@ unmount LV first! Don't forget ``/etc/fstab``
    
 `/etc/selinux/config` ... Configuration file   
    
-## Contexts   
+### Contexts   
    
 every service is only allowed to access, when context is correct - even if the permissions are correct!   
    
@@ -2089,7 +2239,7 @@ every service is only allowed to access, when context is correct - even if the p
    
 `chcon -t <context-type> <file/dir>` ... same like semanage, but without creating a rule in policy (restorecon    would remove this change, because there is no policy rule); new files in a dir would not inherit the context   
    
-## Booleans   
+### Booleans   
    
 Boolean Policy Rules   
    
@@ -2108,7 +2258,7 @@ Boolean Policy Rules
 --\> access to special documentation   
 --\> ``man <service>_selinux`` (--\> ``man -k``)   
    
-## Ports   
+### Ports   
    
 every service is only allowed to access specific ports   
    
@@ -2121,9 +2271,9 @@ every service is only allowed to access specific ports
 --\> port, e.g. 8081   
 --\> not shorter :')   
    
-# Containerisation (Podman / Docker)   
+## Containerisation (Podman / Docker)   
    
-## Concept   
+### Concept   
    
 containerisation, but deamonless unlike docker   
 --\> rootless (more secure) (you can use it without sudo --\> use your dir and not root)   
@@ -2134,12 +2284,13 @@ containerisation, but deamonless unlike docker
    
 pods --\> allowing multiple containers to be managed as a group   
    
-## Docker   
+### Docker   
    
 this guide handles Podman in detail, Docker has the same syntax (instead of podman use docker)   
 --\> [quickref.me](https://quickref.me/docker)   
    
-Information: On Red Hat machines, Podman is pre-installed and cannot used parallel with docker   
+> [!NOTE] Information:
+> On Red Hat machines, Podman is pre-installed and cannot used parallel with docker   
    
 General commands and documentation   
    
@@ -2151,7 +2302,7 @@ General commands and documentation
    
 `info` ... show information   
    
-## Images   
+### Images   
    
 `search <keyword>` ... search for an image   
 `image inspect <imagename>` ... show informations about image   
@@ -2160,9 +2311,10 @@ General commands and documentation
 `pull <imagename>` ... download image to local image storage; "run" pull automatically missing images (first match wins)   
 `rmi <image>` ... remove image from local image storage   
    
-Information: ubi10 image from RH provides an "Universal Base Image" for containers (current version 10); good    starting point
+> [!NOTE] Information:
+> ubi10 image from RH provides an "Universal Base Image" for containers (current version 10); good    starting point
    
-## Login and more images   
+### Login and more images   
    
 --\> Sometimes, the images in registry dosn't fit in the specifications   
 --\> login to quay.io, registry.redhat.io (not registry.access.redhat.io), ... to download specific images   
@@ -2182,7 +2334,7 @@ Information: ubi10 image from RH provides an "Universal Base Image" for containe
 `load <file>` ... load an image from image file to local image storage --\> now usable as normal image   
 --\> nescessary for systems without registry   
    
-## Own Images   
+### Own Images   
    
 `build` ... create an image from a file   
 `-t <name>` ... tag the image (default: latest)   
@@ -2197,7 +2349,7 @@ Containerfile / Dockerfile (without suffix)
    
 --\> after change, don't forget rebuild!   
    
-## Show information   
+### Show information   
    
 `<container>` ... can be a list, e.g. con1 con2 ... name or id   
    
@@ -2209,7 +2361,7 @@ Containerfile / Dockerfile (without suffix)
    
 `logs <container>` ... show logs of container   
    
-## Create containers   
+### Create containers   
    
 `run <image>` ... create container   
 `--name <name>` ... give container a name, don't forget "", when name not one word   
@@ -2224,7 +2376,7 @@ Containerfile / Dockerfile (without suffix)
 --\> when no host-dir given, podman creates a random one   
 `-v <host-dir>:<container-dir>:<options>` ... rw/ro; relabel host-DIR requiered for SELinux: z ... shared    (other container can use too); Z ... private (only this container)
    
-## Managing containers   
+### Managing containers   
    
 `run <image> <cmd>` ... to execute a cmd (in ubi10)   
    
@@ -2242,14 +2394,15 @@ Containerfile / Dockerfile (without suffix)
    
 `update <options> <container>` ... add some configuration, comparible with run   
    
-## Ports   
+### Ports   
    
 `run -p <port1>:<port2>` ... publish port, forwarding port to container; port1 --\> port, which should be    reachable (e.g. 8082, 87465); port2 --\> port, which is actual reachable from container (e.g. 80, 8080)   
 `-P` ... publish all ports   
    
-Information: Podman (and other unprevileged services) are not allowed to use port 1024 and below   
+> [!NOTE] Information:
+> Podman (and other unprevileged services) are not allowed to use port 1024 and below   
    
-## Environment Variables   
+### Environment Variables   
    
 `run -e <var> <value> <image>` ... give an environment variable to container (most images configurable with it)   
 `run --env-file <file> <image>` ... give a file contains many environment variables (one each line) to container   
@@ -2258,12 +2411,13 @@ Information: Podman (and other unprevileged services) are not allowed to use por
 `exec <container> env` ... print every environment variable   
    
 Remember: `inspect <container> | grep -A<number> Env` ... show environment variables   
-Information: EVERY var in plaintext   
+> [!NOTE] Information:
+> EVERY var in plaintext   
    
 `secret create <var> <value>` ... give container a secret; value can be a file, where many vars are stored (each line one)   
 `--env=true` ... use secret as environment variable   
    
-## Quadlets / Automation with Systemd   
+### Quadlets / Automation with Systemd   
    
 --\> ``man podman-systemd.unit  `` 
 --\> ``man podman-container.unit``   
@@ -2302,7 +2456,7 @@ Problem: Podman start only when user is logged in
 `loginctl enable-linger <user>` ... process manager starts with boot and ends when system shutdown --\> container will be startet with boot   
 ``loginctl disable-linger <user> ``  
    
-## More Automation   
+### More Automation   
    
 --\> describes and starts hole environment   
 --\> Podman: not per default available --\> recommended to use Pods   
@@ -2311,61 +2465,69 @@ Problem: Podman start only when user is logged in
 `compose up` ... search for compose.yaml and create environment   
 `-f <compose file>` ... compose.yaml   
 `-d` ... detach, like run   
-   
-# Curl   
+
+# Additional Topics
+
+## Curl   
    
 `curl <url>` ... show information about a http file of \<url> (in general), url can be a website, localhost,    ip, ...
 `-v` ... verbose, show more information   
 `-I` ... show header only, sometimes some general information   
    
-# Git   
+## Git   
    
 --\> [atlassian.com/git/glossary#commands](https://www.atlassian.com/git/glossary#commands)   
    
-## Configuration   
+### Configuration   
    
 ``git config --global user.name "<username>"``   
 ``git config --global user.email "<email>"``   
 `git config --global init.defaultBranch "main"` ... default default Branch, in general "main"   
    
-## Create Repository   
+### Create Repository   
    
 `git init`  ... creates a Git repository in the working directory   
    
 `git add <file>` ... git tracks now this file   
    
-## Commit   
+### Commit   
    
 ``git commit -am "<description>"``   
    
-## Branches   
+### Branches   
    
 `git branch <branch name>` ... create new branch in working dir   
 `git checkout <branch_name>` ... change to new branch   
 `git branch -d <branch>` ... when changes are applied, there is no need for the extra branch; delete it   
    
-## Merging   
+### Merging   
    
 --\> move back to branch, in which the changes should be applied (git checkout main)   
    
 ``git merge <branch_name, from which the changes came from>``   
    
-# HTTP-Server   
+## HTTP-Server   
    
-## Simple Setup   
+### Simple Setup   
    
 --\> [Red Hat Docs](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html/deploying_web_servers_and_reverse_proxies/setting-apache-http-server_deploying-web-servers-and-reverse-proxies)
    
-Information: directories can be different in other distributions, tested for RHEL 10   
-Information: Made with Apache 2   
+> [!NOTE] Information:
+> directories can be different in other distributions, tested for RHEL 10 
+  
+> [!NOTE] Information:
+> Made with Apache 2   
    
 1. Install and start httpd   
    
 2. open port in firewall, e.g. ``firewall-cmd --permanent --add-port=80/tcp`` ; ``firewall-cmd --reload``   
    
 3. adding files to a dir (default ``/var/www/html``)   
-Information: files (and dirs above!) must readable by the user, where http runs; Apache runs usually as user apache   
-Information: SELinux context must be "``httpd_sys_content_t``", default in ``/var/www``   
+> [!NOTE] Information:
+> files (and dirs above!) must readable by the user, where http runs; Apache runs usually as user apache   
+
+> [!NOTE] Information:
+> SELinux context must be "``httpd_sys_content_t``", default in ``/var/www``   
    
 4. restart httpd.service   
    
@@ -2373,7 +2535,7 @@ Information: SELinux context must be "``httpd_sys_content_t``", default in ``/va
    
 `httpd -S` ... show information   
    
-## Configuration   
+### Configuration   
    
 `/etc/httpd/conf/httpd.conf` ... configuration file   
 --\> DocumentRoot, default route for files   
@@ -2404,20 +2566,20 @@ Listen 80
 --\> in general, Apache listen on port 80   
 --\> don't forget port-forwarding (--\> Firewall) or enabling port (--\> Firewall; --\> SELinux (right context))   
    
-## Security configuration   
+### Security configuration   
    
 `semanage fcontext -a -t httpd_sys_content_t "<dir>(/.*)?"` ... set right context, when not correct   
 `restorecon -Rv <dir>` ... don't forget to apply changes   
    
 `firewall-cmd --permanent --add-port=<port>/tcp` ; `firewall-cmd --reload` ... open port   
    
-## SSL-Certificat and Certbot   
+### SSL-Certificat and Certbot   
    
 --\> secure connection (https)   
    
 --\> [certbot.eff.org](https://certbot.eff.org/instructions?ws=apache&os=pip&tab=wildcard)   
    
-# Cloud-Init   
+## Cloud-Init   
    
 - image, which can configure and install a systeme automatically   
 - load it as img-file   
@@ -2450,12 +2612,13 @@ runcmd:
   - touch helloworld.txt   
 ```   
    
-Information: don't forget to set password!   
-Information: first comment very important!   
+> [!WARNING]: don't forget to set password!   
+
+> [!WARNING]: first comment very important!   
    
-# Red Hat specific   
+## Red Hat specific   
    
-## Registration   
+### Registration   
    
 `subscription-manager status` ... sho current status of registration   
    
@@ -2466,7 +2629,7 @@ Information: first comment very important!
 `subscription-manager repos --list-enabled` ... show Red Hat repos, which are enabled   
 --\> also known as Content Delivery Manager (CDN)   
    
-## Vulnerability Management   
+### Vulnerability Management   
    
 `insights-client --register` ... Host get registered for insights   
 --\> Collect metadata, scan sys for possible security risks   
@@ -2474,7 +2637,7 @@ Information: first comment very important!
    
 - Many things about secuity (errata, risks, …)   
    
-## Red Hat Cockpit   
+### Red Hat Cockpit   
    
 `systemctl enable --now cockpit.socket` ... enable cockpit   
    
@@ -2485,7 +2648,7 @@ Information: first comment very important!
    
 Plugins: ``dnf search cockpit-*``   
    
-## Command Line Assistant   
+### Command Line Assistant   
    
 AI system inside Red Hat Enterprise Linux   
    
