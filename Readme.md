@@ -31,9 +31,9 @@
   - [Editors](#editors)
     - [Nano](#nano)
     - [VIM](#vim)
-      - [Modes:](#modes)
-      - [Commands:](#commands)
-      - [How to use:](#how-to-use)
+      - [Modes](#modes)
+      - [Commands](#commands)
+      - [How to use](#how-to-use)
     - [emacs](#emacs)
   - [Creating executable files](#creating-executable-files)
       - [Create file first (best practice: .sh)](#create-file-first-best-practice-sh)
@@ -500,13 +500,13 @@ to end the command with either '``;``' (including the single-quotes) or ``\;``
 ``vim <file/filedirectory> ``  
 `vi -r myfile` ... Start and edit myfile in recovery mode from a system crash   
    
-#### Modes:   
+#### Modes   
 - Command (Default)   
 - Insert (typing i; for writing)   
 - Line (Type --\> to Line editing commands)   
 - `vimtutor` ... tutorial   
    
-#### Commands:   
+#### Commands   
 `:r <file2>` ... Read in file2 and insert at current position   
 `:w` ... Write to the file   
 `:w <file>` ... Write out to myfile   
@@ -515,7 +515,7 @@ to end the command with either '``;``' (including the single-quotes) or ``\;``
 `:q` ... Quit   
 `:q!` ... Quit even though modifications have not been saved   
    
-#### How to use:   
+#### How to use    
 `arrow keys` ... To move up, down, left and right   
 `j or <ret>` ... To move one line down   
 `k` ... To move one line up   
@@ -559,8 +559,8 @@ to end the command with either '``;``' (including the single-quotes) or ``\;``
 `! wc %` ... counting words of current textfile (the %)   
    
 In Command-mode:   
-`<number>i<word>` ... Write <word> <number>-times   
-`f/F<word> find word (number before: third/fourth/`...)   
+`<number>i<word>` ... Write \<word> \<number>-times   
+`f/F<word>` ... find word (number before: third/fourth/...)   
    
 ### emacs   
    
@@ -708,11 +708,11 @@ echo $f
 done   
 ``` 
 
-UUntil-Loop:
+Until-Loop:
 ```
 counter=0   
 until [ $counter -gt 10 ]; do   
-echo "Der Wert ist: $counter"   
+echo "The var is: $counter"   
 let counter=counter+1   
 done   
 ```
@@ -720,7 +720,7 @@ done
 While-Loop:
 ```
 while [ "$x" != "0" ] do    
-echo "Ergebnis: $ergebnis"   
+echo "Solution: $solution"   
 done   
 ```
 
@@ -728,8 +728,8 @@ done
 
 ```   
 read -p "Please write two integers: " x y   
-ergebnis=$(( x * y ))   
-echo ergebnis   
+solution=$(( x * y ))   
+echo solution   
 ```
 
 # Configure the system
@@ -821,7 +821,7 @@ for Red Hat Enterprise Linux, Fedora, CentOS, AlmaLinux, openSUSE ...
 `-L` ... readLink path mismatch   
 `-U` ... User ownership differs   
 `-G` ... Group ownership differs   
-`-T` ... mTime differs   
+`-T` ... Time differs   
 `-P` ... caPabilities differ   
    
 ### Updates   
@@ -934,9 +934,9 @@ isolated packages, independent from host
    
 3. copy sh/programm in ``helloworld/usr/bin``   
 > [!TIP] 
-> remove .sh from your executable, otherwise you have to call your programm later as "helloworld.sh" and    not "helloworld"
+> remove .sh from your executable, otherwise you have to call your programm later as "helloworld.sh" and not "helloworld"
    
-4. Create file "control" under "``helloworld/DEBIAN/``":   
+1. Create file "control" under "``helloworld/DEBIAN/``":   
 ```
 Package: helloworld   
 Version: 1.0   
@@ -987,7 +987,7 @@ Description: print ou hello world
 `ps aux` ... processes of all users   
 `ps axo` ... specific attributes   
 `ps au --sort=-%mem` ... processes sorted by %mem, highest at first (without - ... lowest at first)   
-`ps aux | head -n1 ; ps aux | grep '[d]d '` ... searching for a specific process; first only the table header, so    its human readable, second is search, while the [d]d prevents grep to find hisself
+`ps aux | head -n1 ; ps aux | grep '[d]d '` ... searching for a specific process; first only the table header, so its human readable, second is search, while the [d]d prevents grep to find hisself
    
 --\> if cmd in ``[]``, from Kernel   
    
@@ -1399,7 +1399,7 @@ bzip2 probably no longer in use
    
 `su <usr>` ... switch user   
 `su - <usr>` ... switch user and start in his/her home dir   
-`su -login <usr>` ... same like su - <usr>   
+`su -login <usr>` ... same like ``su - <usr>``   
    
 --\> `exit` or `Ctl+D` ... logout   
    
@@ -1484,7 +1484,7 @@ set permissions:
 > Run a executable code inside a file needs rx, because it has to read the code
   
 > [!NOTE]
-> To cd in a dir, need x   
+> To cd in a dir, need permission x   
    
 Sticky Bit: only owner can delete   
 represented with t on last digit, T when "other" has no x   
@@ -1570,7 +1570,8 @@ in file:
 --\> aliastypes: User_Alias ; Runas_Alias ; Host_Alias ; Cmnd_Alias   
 --\> NAME always capital letters   
 --\> e.g. ``User_Alias     FULLTIMERS = millert, mikef, dowdy``   
---\> e.g. ``Cmnd_Alias    DOWN = /sbin/shutdown, /sbin/reboot, /usr/sbin/pm-suspend, /usr/sbin/pm-hibernate``   
+--\> e.g. ``Cmnd_Alias    DOWN = /sbin/shutdown, /sbin/reboot, /usr/sbin/pm-suspend, /usr/sbin/pm-hibernate`` 
+  
 > [!NOTE]
 > ",", "\", ":", "=" ... escaped with \   
    
